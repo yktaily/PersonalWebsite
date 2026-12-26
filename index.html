@@ -10,12 +10,14 @@
   <meta property="og:description" content="From formulating a batch of soap to exploring how chemical processes scale.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/yk.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
-  <script src="stream.js" defer></script>
-  <script src="flow.js" defer></script>
-  <script src="scenery.js" defer></script>
-  <script src="mix.js" defer></script>
+  <!-- Runtime start -->
+  <link rel="stylesheet" href="assets/runtime/styles.29a2817ed6187461e51e.css" integrity="sha256-KaKBftYYdGHlHgP9w8XVGrjejWNpzMKgswBA9OHTpJc=">
+  <script src="assets/runtime/script.bce21e2fc59da8d85da6.js" integrity="sha256-vOIeL8WdqNhdpqTGr6IMExFKKVjXOrd3Sznd8n7Dzbk=" defer></script>
+  <script src="assets/runtime/stream.c3587b695fd6a08e6209.js" integrity="sha256-w1h7aV/WoI5iCbColDqIsw/ykUz/gT/ahV/x5PWsq4U=" defer></script>
+  <script src="assets/runtime/flow.d00744014eb9f057f501.js" integrity="sha256-0AdEAU658Ff1AUxQdIbsM1I4kBgVidWVHFYwfJ6aKyw=" defer></script>
+  <script src="assets/runtime/scenery.9222438fca58d8410a79.js" integrity="sha256-kiJDj8pY2EEKeeYIqV7n4jRwHIJaoThBQpZDaZbBy0g=" defer></script>
+  <script src="assets/runtime/mix.81fc1dde20f226f81974.js" integrity="sha256-gfwd3iDyJvgZdLKoZU6SpHr3Di2do+OK53SjldrRS2I=" defer></script>
+  <!-- Runtime end -->
   <noscript><style>
     header{position:relative;color:var(--ink)}header:not(.light) #navigation{background:none;text-shadow:none}.bar,#navigation{display:flex;flex-wrap:wrap;height:auto;justify-content:center}
     #navigation a{display:block!important}.brand,.actions,.controls,#mix,.stepper,#flow,.reaction{display:none}
@@ -187,12 +189,12 @@
       <h2>Toolkit</h2>
       <p>Choose a tool to see how I use it.</p>
       <div class="tools">
-        <details open name="tools"><summary>Python</summary><p>I used Python and Pygame to connect the upgrade shop to live gameplay, from tracking points to handling a collision.</p><a href="#snake">Snake Survivors ↗</a></details>
-        <details name="tools"><summary>NumPy</summary><p>I use arrays to work with numerical data and apply the same calculation across a set of values.</p></details>
-        <details name="tools"><summary>Excel</summary><p>I built a worksheet to compare blends of oils and calculate the sodium hydroxide requirement for each formulation.</p><a href="#calculator">Formulation calculator ↗</a></details>
-        <details name="tools"><summary>SolidWorks</summary><p>I modelled a logo stamp and laid out its dimensions, face and handle in a technical drawing.</p><a href="#stamp">Logo stamp ↗</a></details>
-        <details name="tools"><summary>Git</summary><p>I worked alongside three teammates on our game, committing my upgrade system and merging changes from the shared project.</p><a href="#snake">Snake Survivors ↗</a></details>
-        <details name="tools"><summary>Pygame</summary><p>I used the game loop to keep the player’s score and time intact when an upgrade lets them recover.</p><a href="#snake">Snake Survivors ↗</a></details>
+        <details open name="tools"><summary data-category="Programming" aria-label="Python, Programming">Python</summary><p>I used Python and Pygame to connect the upgrade shop to live gameplay, from tracking points to handling a collision.</p><a href="#snake">Snake Survivors ↗</a></details>
+        <details name="tools"><summary data-category="Arrays" aria-label="NumPy, Arrays">NumPy</summary><p>I use arrays to work with numerical data and apply the same calculation across a set of values.</p></details>
+        <details name="tools"><summary data-category="Formulation" aria-label="Excel, Formulation">Excel</summary><p>I built a worksheet to compare blends of oils and calculate the sodium hydroxide requirement for each formulation.</p><a href="#calculator">Formulation calculator ↗</a></details>
+        <details name="tools"><summary data-category="CAD" aria-label="SolidWorks, CAD">SolidWorks</summary><p>I modelled a logo stamp and laid out its dimensions, face and handle in a technical drawing.</p><a href="#stamp">Logo stamp ↗</a></details>
+        <details name="tools"><summary data-category="Version control" aria-label="Git, Version control">Git</summary><p>I worked alongside three teammates on our game, committing my upgrade system and merging changes from the shared project.</p><a href="#snake">Snake Survivors ↗</a></details>
+        <details name="tools"><summary data-category="Games" aria-label="Pygame, Games">Pygame</summary><p>I used the game loop to keep the player’s score and time intact when an upgrade lets them recover.</p><a href="#snake">Snake Survivors ↗</a></details>
       </div>
     </div>
   </section>
@@ -340,7 +342,7 @@
   <section id="playground" aria-label="Playground">
     <h2>Playground</h2>
     <div class="atlas" aria-label="Project explorer">
-      <a href="#lab"><canvas id="mix-preview" width="690" height="500" aria-hidden="true"></canvas>Mixing lab<small>Illustrative simulation</small></a>
+      <a href="#lab"><canvas id="mix-preview" hidden width="690" height="500" aria-hidden="true"></canvas>Mixing lab<small>Illustrative simulation</small></a>
       <a href="#soap"><img loading="lazy" src="assets/images/vanilla-snowfall.jpg" alt="">Vanilla Snowfall<small>CHE 180 · Team photograph</small></a>
       <a href="#stamp"><img loading="lazy" src="assets/images/stamp-drawing.png" alt="">Logo stamp<small>SolidWorks drawing</small></a>
       <a href="#snake"><img loading="lazy" src="assets/images/snake-game.png" alt="">Snake Survivors<small>CHE 120 · Team gameplay</small></a>

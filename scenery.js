@@ -2,6 +2,7 @@
 // paths are illustrative, not employer facilities or operating specifications.
 (() => {
   const q=s=>document.querySelector(s);
+  if(!q('.hero-draft'))return;
   const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
   const path=(d,c='')=>'<path class="'+c+'" d="'+d+'"/>';
   const group=(x,y,g,s=1,c='')=>'<g class="'+c+'" transform="translate('+x+' '+y+') scale('+s+')">'+g+'</g>';
@@ -214,6 +215,9 @@
   }
   function render(){
     queued=false;
+    // A resize can take the plant out of view and back within a single
+    // frame. In that case an observer sees no crossing to report.
+    syncMotion();
     if(!map)return;
     const {pin,startX,startY,targetX,targetY,scale,runs,shaft}=map;
     const y=scrollY,h=innerHeight;
@@ -266,11 +270,29 @@
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('blueprintstate',schedule);
   reduced.addEventListener('change',schedule);
-  const layout=new ResizeObserver(register);
-  for(const node of [main,sketch,canvas,q('#lab'),q('.equipment'),q('.train')])layout.observe(node);
+  // Keep animation state independent of the construction-line layout.
+  // Only pause drawings positively known to be outside the viewport. The
+  // thread and its intake are rebuilt on resize and never need observing.
+  const drawings=[...document.querySelectorAll('.scene .draft,.plant .draft,.train .draft,.equipment .draft')];
+  function syncMotion(){
+    for(const svg of drawings){
+      const rect=svg.getBoundingClientRect();
+      const active=!document.hidden && rect.bottom>0 && rect.top<innerHeight && rect.width>0;
+      svg.classList.toggle('in-view',active); // also supports the unversioned stylesheet
+      svg.classList.toggle('off-screen',!active);
+    }
+  }
+  if(window.IntersectionObserver){
+    const observer=new IntersectionObserver(syncMotion);
+    drawings.forEach(svg=>observer.observe(svg));
+  }
+  document.addEventListener('visibilitychange',syncMotion);
+  addEventListener('pageshow',()=>{syncMotion();register()});
+  addEventListener('resize',schedule);
+  syncMotion();
+  if(window.ResizeObserver){
+    const layout=new ResizeObserver(register);
+    for(const node of [main,sketch,canvas,q('#lab'),q('.equipment'),q('.train')])layout.observe(node);
+  }else addEventListener('resize',register);
   register();
-  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-    target.classList.toggle('in-view',isIntersecting);
-  }));
-  document.querySelectorAll('.draft').forEach(svg=>observer.observe(svg));
 })();

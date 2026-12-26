@@ -1,6 +1,7 @@
 (() => {
   const get = id => document.getElementById(id);
-  const canvas = get('mix'), ctx = canvas.getContext('2d');
+  const canvas = get('mix'), ctx = canvas?.getContext('2d');
+  if(!ctx)return;
   const thumb=get('mix-preview');
   const W=246, H=162, size=W*H;
   const layer=document.createElement('canvas');
@@ -10,6 +11,8 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const a=new Float64Array(size), b=new Float64Array(size);
   const vx=new Float32Array(size), vy=new Float32Array(size), traces=[];
+  const explorer=get('playground');
+  const preview=thumb?.getContext('2d');
   let thumbVisible=false;
   let x=W*.65,y=H*.38,t=0, visible=false, stopped=reduced.matches, last=0, id, ready=false;
 
@@ -132,7 +135,12 @@
     ctx.save();
     ctx.scale(canvas.width/W,canvas.height/H);
     ctx.fillStyle='#0b223b';ctx.fillRect(0,0,W,H);
-    ctx.beginPath();ctx.roundRect(3,4,W-6,H-8,[1,1,10,10]);ctx.clip();
+    const outline=()=>{
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(3,4,W-6,H-8,[1,1,10,10]);
+      else ctx.rect(3,4,W-6,H-8);
+    };
+    outline();ctx.clip();
     ctx.drawImage(layer,0,0,W,H);
     ctx.strokeStyle='#d0edec6e';ctx.lineWidth=.34;ctx.lineCap='round';ctx.beginPath();
     for(let i=12;i<W-6;i+=22)for(let j=12;j<H;j+=21)streamline(i,j);
@@ -144,7 +152,7 @@
     }
     ctx.stroke();
     ctx.strokeStyle='#e5f2ef';ctx.lineWidth=.84;
-    ctx.beginPath();ctx.roundRect(3,4,W-6,H-8,[1,1,10,10]);ctx.stroke();
+    outline();ctx.stroke();
     for(let j=20;j<151;j+=10)ctx.fillRect(4,j,j%50?3:7,.45);
     ctx.fillStyle='#bdcfd5';ctx.fillRect(W/2-1.15,0,2.3,H/2);
     ctx.fillRect(W/2-3,H/2-6,6,10);
@@ -154,18 +162,26 @@
     ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.stroke();
     ctx.beginPath();ctx.moveTo(x-2,y);ctx.lineTo(x+2,y);ctx.moveTo(x,y-2);ctx.lineTo(x,y+2);ctx.stroke();
     ctx.restore();
-    if(thumbVisible)thumb.getContext('2d').drawImage(canvas,0,0,thumb.width,thumb.height);
+    if(preview && thumbVisible){
+      preview.drawImage(canvas,0,0,thumb.width,thumb.height);
+      thumb.hidden=false;
+    }
+  }
+  // The preview and tank share a single field and one animation loop.
+  // Never run two solvers or leave the preview waiting for the lower tank.
+  function running(){
+    return !document.hidden && !stopped && (visible ||
+      (thumbVisible && !document.documentElement.classList.contains('still')));
   }
   function frame(now){
-    if(visible && !stopped && !document.hidden && now-last>32){
-      step();paint();last=now;
-    }
-    if(visible&&!stopped) id=requestAnimationFrame(frame);
+    if(!running())return;
+    if(now-last>32){step();paint();last=now;}
+    id=requestAnimationFrame(frame);
   }
   function toggle(){
     cancelAnimationFrame(id);
     pause.textContent=stopped?'Play':'Pause';
-    if(visible&&!stopped) id=requestAnimationFrame(frame);
+    if(running())id=requestAnimationFrame(frame);
   }
   function labels(){
     get('speed').value=stir.value+'%';get('rate').value=diffusion.value+'%';
@@ -200,17 +216,27 @@
     y=Math.max(10,Math.min(H-10,y+(e.key==='ArrowDown'?6:e.key==='ArrowUp'?-6:0)));
     paint();
   };
-  new IntersectionObserver(([entry])=>{
-    thumbVisible=entry.isIntersecting;
-    if(thumbVisible){if(!ready)reset();else paint()}
-  },{rootMargin:'200px'}).observe(thumb);
-  new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting&&!ready)reset();
-  },{rootMargin:'350px'}).observe(canvas);
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
-    if(visible&&!ready)reset();
+  function sync(){
+    const inView=el=>{
+      const box=el.getBoundingClientRect();
+      return box.bottom>0 && box.top<innerHeight;
+    };
+    visible=inView(canvas);
+    thumbVisible=!!(preview && explorer && inView(explorer) &&
+      thumb.parentElement.style.visibility!=='hidden');
+    if(visible || thumbVisible){
+      if(!ready)reset();
+      else paint();
+    }
     toggle();
-  }).observe(canvas);
-  toggle();
+  }
+  if(window.IntersectionObserver){
+    const observer=new IntersectionObserver(sync);
+    observer.observe(canvas);
+    if(explorer)observer.observe(explorer);
+  }else addEventListener('scroll',sync,{passive:true});
+  explorer?.addEventListener('explorerchange',sync);
+  document.addEventListener('visibilitychange',sync);
+  for(const event of ['pageshow','resize','blueprintstate'])addEventListener(event,sync);
+  sync();
 })();
