@@ -10,6 +10,34 @@
   <meta property="og:description" content="From formulating a batch of soap to exploring how chemical processes scale.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/yk.svg" type="image/svg+xml">
+  <script>
+    // For direct studio links, let the parser reach the destination before
+    // first paint. Never wait for the deferred controllers or the 3D engine.
+    if (['#make', '#lab', '#playground'].includes(location.hash)) {
+      document.documentElement.classList.add('direct-entry');
+      const anchor = document.createElement('link');
+      anchor.rel = 'expect';
+      anchor.href = '#entry-position';
+      anchor.setAttribute('blocking', 'render');
+      document.head.append(anchor);
+      document.addEventListener('DOMContentLoaded', () => {
+        document.documentElement.classList.remove('direct-entry');
+        anchor.remove();
+      }, {once:true});
+    }
+  </script>
+  <style>
+    /* Reserve the enhanced geometry above the destination until the
+       controllers take over. Script failures retain the ordinary fallback. */
+    @media(prefers-reduced-motion:no-preference) and (min-height:531px) {
+      .direct-entry .mechanism-track:not(.ready)::after{content:"";display:block;height:clamp(760px,128svh,1490px)}
+    }
+    .direct-entry .mechanism-track:not(.ready) .sketch{display:block}
+    .direct-entry .mechanism-track:not(.ready) .reaction-summary{visibility:hidden;height:48px}
+    .direct-entry #playground:has(.atlas:not(.ready)){height:100svh}
+    .direct-entry .atlas:not(.ready),.direct-entry #soap-unavailable,
+    .direct-entry #lab .lab-caution~*{visibility:hidden}
+  </style>
   <!-- Runtime start -->
   <link rel="stylesheet" href="assets/runtime/styles.c55f3253d6db4d8a3ef1.css" integrity="sha256-xV8yU9bbTYo+8bX0EBocbtC7N81dqCwfAY7mxg34rks=">
   <link rel="stylesheet" href="assets/runtime/soap-lab.2c4eb15d50eda5d2561b.css" integrity="sha256-LE6xXVDtpdJWGx+ScLX0wMQSGGLmCkWx0ImElhFLOho=">
@@ -378,8 +406,8 @@
       </div>
       <div class="soap-heading">
         <p id="soap-kicker">Make Your Own Soap</p>
-        <h2 id="make-title" tabindex="-1">Choose a scent</h2>
-        <p id="soap-hint">A creative interpretation of our team’s soap project.</p>
+        <h2 id="make-title" tabindex="-1">Choose a <em>scent</em></h2>
+        <p id="soap-hint">Select a fragrance to begin.</p>
       </div>
       <div class="soap-display">
         <div class="soap-options" id="fragrances" hidden></div>
@@ -487,6 +515,11 @@
     </div>
   </section>
 </main>
+<script id="entry-position">
+  if (document.documentElement.classList.contains('direct-entry')) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+  }
+</script>
 <footer id="contact" class="stage">
   <div class="intake" aria-hidden="true"></div>
   <div class="blue frame">
