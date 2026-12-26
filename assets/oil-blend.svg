@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560">
+<title>500 g oil formulation</title>
+<desc>Four rounded mass fractions from the CHE 180 team worksheet.</desc>
+<rect width="760" height="560" fill="#f3f6f7"/>
+<g font-family="Helvetica Neue, Arial, sans-serif" fill="#112e48">
+ <text x="47" y="72" font-size="39" font-weight="500" letter-spacing="-1.6">Oil blend</text>
+ <text x="710" y="72" font-size="26" text-anchor="end">500 g</text>
+ <path d="M48 103H712M48 457H712" stroke="#aac1cb"/>
+ <g fill="none" stroke-width="64" transform="translate(208 282) rotate(-90)">
+ <circle r="112" pathLength="100" stroke="#174990" stroke-dasharray="44.560660 100"/>
+ <circle r="112" pathLength="100" stroke="#15857e" stroke-dasharray="24.615190 100" stroke-dashoffset="-44.560660"/>
+ <circle r="112" pathLength="100" stroke="#c37324" stroke-dasharray="19.907896 100" stroke-dashoffset="-69.175850"/>
+ <circle r="112" pathLength="100" stroke="#6c7498" stroke-dasharray="10.916254 100" stroke-dashoffset="-89.083746"/>
+ </g>
+ <text x="208" y="278" text-anchor="middle" font-size="32">500 g</text>
+ <text x="208" y="308" text-anchor="middle" font-size="20">oil mass</text>
+ <g font-size="27">
+ <path fill="#174990" d="M400 178h22v22h-22z"/><text x="443" y="199">Flax</text>
+ <path fill="#15857e" d="M400 238h22v22h-22z"/><text x="443" y="259">Coconut</text>
+ <path fill="#c37324" d="M400 298h22v22h-22z"/><text x="443" y="319">Rice bran</text>
+ <path fill="#6c7498" d="M400 358h22v22h-22z"/><text x="443" y="379">Castor</text>
+ <g text-anchor="end"><text x="711" y="199">44.56%</text><text x="711" y="259">24.62%</text><text x="711" y="319">19.91%</text><text x="711" y="379">10.92%</text></g>
+ </g>
+ <text x="48" y="510" font-size="22">CHE 180 · Rounded shares total 100.01%</text>
+</g></svg>

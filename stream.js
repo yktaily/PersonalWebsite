@@ -1,119 +1,89 @@
-// The drawing runs off the UI thread. Readouts and input stay in the document.
-self.onmessage = ({data:{canvas}}) => {
-  const gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
-  if (!gl) return;
-  // A trefoil centreline with a moving bundle of extruded, fluted streams.
-  const vertex = `
-  precision highp float;
-  attribute vec2 uv;
-  uniform vec4 turn;
-  uniform float time;
-  varying vec3 normal;
-  varying vec3 pos;
-  varying vec2 st;
-  mat2 rotate(float angle){
-    float c=cos(angle),s=sin(angle);return mat2(c,s,-s,c);
-  }
-  vec3 path(float u){
-    return vec3(sin(u)+2.*sin(2.*u),cos(u)-2.*cos(2.*u),1.14*sin(3.*u));
-  }
-  vec3 orient(vec3 q){
-    q.xy=rotate(turn.x)*q.xy;
-    q.yz=rotate(turn.y)*q.yz;
-    q.xz=rotate(turn.z)*q.xz;
-    return q;
-  }
-  void main(){
-    float u=uv.x,v=uv.y;
-    vec3 tangent=normalize(path(u+.002)-path(u-.002));
-    vec3 side=normalize(cross(tangent,vec3(0.,0.,1.)));
-    vec3 axis=cross(side,tangent);
-    float a=v+u*2.+.17*sin(u*3.+time);
-    vec3 n=side*cos(a)+axis*sin(a);
-    float r=.69+.10*cos(u*3.-time)+.035*sin(28.*v);
-    vec3 p=path(u)+n*(r+turn.w*(.5+.46*cos(v*11.+u*2.)));
-    normal=orient(n);
-    pos=orient(p);
-    st=uv;
-    gl_Position=vec4(pos.xy/3.98,-pos.z*.15,1.);
-  }`;
-  const fragment=`
-  precision highp float;
-  varying vec3 normal;
-  varying vec3 pos;
-  varying vec2 st;
-  uniform float time;
-  uniform vec4 turn;
-  void main(){
-    float f=st.y*28.;
-    if(turn.w>.03 && sin(f)<min(.34,turn.w*2.-1.)) discard;
-    vec3 n=normalize(normal);
-    vec3 side=normalize(cross(n,vec3(.11,.01,1.)));
-    n=normalize(n+side*cos(f)*.205);
-    vec3 eye=vec3(0.,0.,1.);
-    vec3 ref=reflect(-eye,n);
-    float facing=abs(n.z);
-    float rim=pow(1.-facing,2.);
-    float diffuse=.5+.5*dot(n,normalize(vec3(-.55,.96,.35)));
-    vec3 c=mix(vec3(.008,.025,.21), vec3(.045,.245,1.),diffuse);
-    float line=pow(max(0.,sin(f)*.5+.5),3.);
-    c*=.74+.35*line;
-    c+=vec3(.025,.14,.32)*smoothstep(.1,.9,ref.y);
-    float sky=exp(-pow(abs(ref.y-.52)*5.,2.));
-    float lamp=exp(-pow(abs(ref.x+.45)*9.,2.));
-    float strip=exp(-pow(abs(ref.y+.63)*14.,2.));
-    float gloss=pow(max(0.,dot(n,normalize(vec3(-.37,.7,.61)))),12.);
-    float flow=pow(.5+.5*cos(st.x*3.+st.y*.0-time*1.75),5.);
-    c+=vec3(.5,.7,1.)*(sky*.63+lamp*.32+strip*.48+gloss*.84+rim*.62);
-    c=mix(c,vec3(.08,.89,.85),.76*flow*line*smoothstep(-.2,.9,ref.x));
-    c+=flow*vec3(.08,.14,.18);
-    c*=.82+.18*smoothstep(-1.,.7,pos.z);
-    gl_FragColor=vec4(c,1.);
-  }`;
-  const program=gl.createProgram();
-  function attach(type,source){
-    const shader=gl.createShader(type);
-    gl.shaderSource(shader,source);gl.compileShader(shader);
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) return false;
-    gl.attachShader(program,shader);return true;
-  }
-  if(!attach(gl.VERTEX_SHADER,vertex)||!attach(gl.FRAGMENT_SHADER,fragment)) return;
-  gl.linkProgram(program);
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) return;
-  gl.useProgram(program);
-  const points=[],indices=[],U=196,V=168;
-  for(let i=0;i<=U;i++){
-    for(let j=0;j<=V;j++){
-      points.push(i/U*2*Math.PI,j/V*2*Math.PI);
-      const k=i*(V+1)+j;
-      if(i<U&&j<V)indices.push(k,k+1,k+V+1,k+1,k+V+2,k+V+1);
+// A ball-and-stick projection of ethyl acetate. Model coordinates are for
+// illustration; they are not measured bond lengths or a calculated conformation.
+function moleculeRenderer(canvas) {
+  const ctx = canvas.getContext('2d');
+  const atoms = [
+    [-2.22,.38,0,'C'],[-1,-.30,0,'C'],[-1,-1.61,0,'O'],[.22,.38,0,'O'],
+    [1.39,-.28,0,'C'],[2.57,.55,0,'C']
+  ];
+  // Use tetrahedral directions on both methyls. For the methylene the two
+  // hydrogen directions straddle the plane of the C–O and C–C bonds.
+  function methyl(center,neighbor){
+    const [x,y]=atoms[center], [a,b]=atoms[neighbor];
+    const d=Math.hypot(a-x,b-y), u=(a-x)/d, v=(b-y)/d;
+    for(let k=0;k<3;k++){
+      const phi=k*2*Math.PI/3, t=(center===0?1:-1)*Math.sqrt(8)/3;
+      atoms.push([x+1.08*(-u/3-v*t*Math.cos(phi)),
+        y+1.08*(-v/3+u*t*Math.cos(phi)),1.08*t*Math.sin(phi),'H']);
     }
   }
-  function upload(type,data){
-    gl.bindBuffer(type,gl.createBuffer());gl.bufferData(type,data,gl.STATIC_DRAW);
-  }
-  upload(gl.ARRAY_BUFFER,new Float32Array(points));
-  upload(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices));
-  const uv=gl.getAttribLocation(program,'uv');
-  gl.enableVertexAttribArray(uv);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,0,0);
-  gl.enable(gl.DEPTH_TEST);
-  const turn=gl.getUniformLocation(program,'turn'),time=gl.getUniformLocation(program,'time');
-  let elapsed=0, x=0, y=0;
-  canvas.addEventListener('webglcontextlost',()=>postMessage('fallback'));
-  self.onmessage=({data:{size,scroll,dx,dy,dt,reduced}})=>{
-    elapsed+=dt;
-    if(canvas.width!==size)canvas.width=canvas.height=size;
-    gl.viewport(0,0,size,size);
-
-    const intro=reduced?0:Math.max(0,1-elapsed/1.65)**3;
-    x+=.09*(dx-x);y+=.09*(dy-y);
-    gl.uniform4f(turn,.31+.15*Math.sin(elapsed*.52)+scroll*1.27-intro*.35,
-      -.3+.24*Math.sin(elapsed*.65)+y*.71+scroll*.72,
-      .19+.32*Math.sin(elapsed*.4)+x*.86, .47*intro+.55*scroll);
-    gl.uniform1f(time,elapsed);
-    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
-    postMessage('frame');
+  methyl(0,1);
+  for(const sign of [1,-1]) atoms.push([1.43,-.90,sign*.88,'H']);
+  methyl(5,4);
+  const bonds=[[0,1],[1,2],[1,3],[3,4],[4,5],[0,6],[0,7],[0,8],[4,9],[4,10],[5,11],[5,12],[5,13]];
+  const colours={
+    C:['#bbebff','#609ecc','#205483','#071a3d','#66afcb'],
+    H:['#fff','#fff','#d5e1ec','#63819f','#bbdfef'],
+    O:['#fff5cb','#ffd584','#ec8b36','#8f3424','#ffbc68']
   };
-  postMessage('ready');
-};
+  function sphere({x,y,r,kind}){
+    const shade=ctx.createRadialGradient(x-r*.37,y-r*.54,0,x,y,r);
+    colours[kind].forEach((c,i)=>shade.addColorStop([0,.16,.53,.9,1][i],c));
+    ctx.fillStyle=shade;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#ffffffc2';
+    ctx.beginPath();ctx.ellipse(x-r*.35,y-r*.59,.23*r,.08*r,-.48,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#ffffff85';ctx.lineWidth=r*.025;
+    ctx.beginPath();ctx.arc(x,y,r*.94,.3,1.4);ctx.stroke();
+  }
+  function rod(a,b,w,offset,join){
+    const length=Math.hypot(b.x-a.x,b.y-a.y);
+    ctx.save();
+    ctx.translate(a.x,a.y);
+    ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));
+    const gloss=ctx.createLinearGradient(0,offset-w,0,offset+w);
+    ['#346891','#d4eef2','#91c1d3','#285583','#75a7bb'].forEach((c,i)=>gloss.addColorStop(i/4,c));
+    ctx.fillStyle=gloss;
+    for(const x of [0,length*(1-join/2)])ctx.fillRect(x,offset-w,length*join/2,w*2);
+    ctx.restore();
+  }
+  return ({time,dx,dy,scroll,intro,reduced})=>{
+    const w=canvas.width,h=canvas.height;
+    ctx.clearRect(0,0,w,h);
+    const flatten=Math.min(1,scroll*1.6);
+    const yaw=(.42*Math.sin(time*.58)+.16+dx*1.5)*(1-flatten)+flatten*Math.PI*2;
+    const pitch=(-.36+.34*Math.sin(time*.63)+dy*1.19)*(1-flatten);
+    const roll=(-.18+.13*Math.sin(time*.41))*(1-flatten);
+    const scale=Math.min(w/8.95,h/5.63);
+    const points=atoms.map(([x,y,z,kind])=>{
+      const expand=1+intro*.33*(1-flatten);
+      z*=Math.min(1,Math.max(0,(.66-scroll)*6));
+      x=(x-.18)*expand; y*=expand;
+      const u=x*Math.cos(yaw)+z*Math.sin(yaw),v=z*Math.cos(yaw)-x*Math.sin(yaw);
+      const Y=y*Math.cos(pitch)-v*Math.sin(pitch),Z=y*Math.sin(pitch)+v*Math.cos(pitch);
+      const perspective=scale*17/(17-Z);
+
+      return {x:w/2+perspective*(u*Math.cos(roll)-Y*Math.sin(roll)),
+        y:h/2+perspective*(Y*Math.cos(roll)+u*Math.sin(roll)),
+        z:Z,r:perspective*(kind==='H'?.31:kind==='O'?.48:.51)*(1-.52*flatten),kind};
+    });
+    // Sort the complete assembly in depth. The endpoints are masked by their atoms.
+    const hydrogen=Math.max(0,Math.min(1,(.66-scroll)*6));
+    const queue=points.map(p=>({z:p.z,paint:()=>{
+      ctx.globalAlpha=p.kind==='H'?hydrogen:1;
+      sphere(p);
+    }}));
+    bonds.forEach(([i,j],k)=>{
+      const a=points[i],b=points[j];
+      const join=Math.max(0,1-intro*(1-flatten)*(1+k*.055));
+      const thickness=scale*(k===1?.047:.082)*(1-.55*flatten);
+      queue.push({z:Math.min(a.z,b.z)-.001,paint:()=>{
+        ctx.globalAlpha=k>=5?hydrogen:1;
+        if(k===1)for(const sign of [-1,1])rod(a,b,thickness,sign*scale*.09,join);
+        else rod(a,b,thickness,0,join);
+      }});
+    });
+    queue.sort((a,b)=>a.z-b.z).forEach(item=>item.paint());
+    ctx.globalAlpha=1;
+  };
+}

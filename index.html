@@ -3,133 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f6fb">
+  <meta name="theme-color" content="#eef5fb">
   <title>Yusif Ktaily — Chemical Engineering at Waterloo</title>
-  <meta name="description" content="Explore Yusif Ktaily’s chemical engineering portfolio, from soap formulation and CAD to experiments, software and construction. University of Waterloo, Class of 2031.">
+  <meta name="description" content="Yusif Ktaily, Chemical Engineering Co-op at Waterloo. Product development, formulation, industrial processes, energy and computation.">
   <meta property="og:title" content="Yusif Ktaily — Engineering portfolio">
-  <meta property="og:description" content="Experiments, products and the tools behind them.">
+  <meta property="og:description" content="From formulating a batch of soap to exploring how chemical processes scale.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets/flow.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/flow-still.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="icon" href="assets/yk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="stream.js" defer></script>
   <script src="flow.js" defer></script>
+  <script src="scenery.js" defer></script>
   <script src="mix.js" defer></script>
-  <noscript><style>.bar{height:auto;flex-wrap:wrap}#navigation{position:static;display:flex!important;flex-wrap:wrap;width:100%;gap:12px;order:3}.bar nav a{font-size:16px}header{position:relative}.plot,#mix,.controls,.figure-label{display:none}.vessel{padding:32px}</style></noscript>
+  <noscript><style>
+    header{position:relative;color:var(--ink)}header:not(.light) #navigation{background:none;text-shadow:none}.bar,#navigation{display:flex;flex-wrap:wrap;height:auto;justify-content:center}
+    #navigation a{display:block!important}.brand,.actions,.controls,#mix,.stepper,#flow,.reaction{display:none}
+    .vessel{padding:24px}#home,#toolkit{height:auto;min-height:auto}
+    .tools{padding-top:0}.tools summary{position:static;display:block;transform:none;translate:none!important;width:100%;aspect-ratio:auto;padding:14px;writing-mode:horizontal-tb;font-size:20px}
+    .tools summary:after,.landscape{display:none}.kit{position:static}.roles{margin:0!important}
+    .jobs article{min-height:0;padding-block:60px;scroll-margin:0}.job-view{position:static}
+    .studies details{scroll-margin:30px}.atlas{display:flex;flex-wrap:wrap;justify-content:center}
+  </style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-  <div class="bar wrap">
-    <a href="#home" class="brand" aria-label="Yusif Ktaily, home"><img src="assets/flow.svg" width="62" height="46" alt=""></a>
-    <button class="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+  <div class="bar">
+    <a href="#home" class="brand" aria-label="Yusif Ktaily, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 23v19q0 26 26 26h32M72 23v76q0 22-22 22H18M112 19v102M182 22l-41 40q-6 6-14 6h-15m21 0 49 53"/>
+</svg></a>
+    <button class="menu" aria-controls="navigation" aria-expanded="false" hidden aria-label="More navigation"></button>
     <nav aria-label="Main" id="navigation">
+      <a href="#journey">About</a>
       <a href="#experience">Experience</a>
-      <a href="#journey">My journey</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#projects">Projects</a>
       <a href="#playground">Playground</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/documents/Yusif-Ktaily-Resume-2026-12.pdf" download="Yusif-Ktaily-Resume.pdf">Résumé ↓</a>
     </nav>
-    <a class="contact-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
   </div>
 </header>
+<div class="progress" aria-hidden="true"></div>
 <main id="main">
+  <div id="thread" aria-hidden="true"></div>
   <section id="home" aria-label="Introduction">
-    <div class="hero wrap">
-      <div class="identity">
-        <div class="meta location"><i></i> Waterloo, ON <b>/</b> Class of 2031</div>
-        <h1>Yusif<br>Ktaily<span>.</span></h1>
-        <p class="degree">Honours Chemical Engineering Co-op<br>University of Waterloo</p>
-        <p class="intro">I turn curiosity into useful things, from a bar of soap to the tools that help me design it.</p>
-      </div>
-      <div class="apparatus" aria-hidden="true">
-        <div class="field"></div>
-        <div class="sculpture"><canvas id="flow" width="880" height="880"></canvas></div>
-        <span class="cross c1">+</span><span class="cross c2">+</span><span class="cross c3">+</span><span class="cross c4">+</span>
-      </div>
-      <div class="baseline">
-        <a href="#experience" class="down meta"><span aria-hidden="true">↓</span> Scroll to explore</a>
-        <div class="meta figure-label">Fig. 01 <b>/</b> Flow study <button id="motion" hidden aria-label="Pause flow animation">Ⅱ</button></div>
+    <div class="hero stage">
+      <div class="blue frame">
+        <div class="hero-draft drawing-layer" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <h1>Yusif Ktaily</h1>
+          <p class="degree">Honours Chemical Engineering <span>Co-op</span> · Waterloo · Class of 2031</p>
+        </div>
+        <div class="sculpture">
+          <canvas id="flow" width="1200" height="600" aria-label="Ethyl acetate, CH₃C(=O)OCH₂CH₃. Four blue carbon atoms, eight white hydrogens and two amber oxygens. Drag or use arrow keys to rotate the illustration." tabindex="0"></canvas>
+          <small class="atom-key" aria-hidden="true"><span>Ethyl acetate · C₄H₈O₂</span><i></i>C<i></i>H<i></i>O</small>
+        </div>
+        <div class="identity">
+          <p>Hi, I'm Yusif. I'm a Chemical Engineering student at the University of Waterloo, interested in how chemical reactions, materials and energy come together to create products and processes at scale. From developing new formulations to improving industrial systems, I'm curious about what it takes to make things better, more efficiently and more sustainably.</p>
+        </div>
+        <div class="edge-note"><span class="status">Seeking Winter 2027 co-op</span><a href="#journey">About me ↓</a></div>
+        <button id="motion" hidden aria-label="Pause animation">Ⅱ</button>
       </div>
     </div>
   </section>
-  <section class="experience" id="experience"><div class="wrap">
-
-    <div class="roles">
-      <div class="role-index">
-        <div class="meta">01 / Field notes &nbsp; 2025 — 2026</div>
-        <h2>Experience<span>.</span></h2>
-        <nav class="role-links" aria-label="Experience">
-          <a href="#aj">AJ Construction Co.</a><a href="#pdca">PDCA Group</a><a href="#enerzo">Enerzo</a><a href="#council">Dubai International Academy</a>
-        </nav>
+  <section id="journey" aria-label="About me">
+    <div class="why">
+      <div>
+        <h2>Why chemical<br> engineering?</h2>
+        <p>What I love most about chemistry is the hands-on side of it. I enjoy working with different materials and seeing how small changes affect the final product. What drew me to chemical engineering was wanting to understand how those same ideas work on a much larger scale, from controlling reactions to designing more efficient processes.</p>
       </div>
-      <div class="jobs">
-        <article id="aj"><div class="job-view">
-          <div class="construction scene" aria-hidden="true">
-            <svg viewBox="0 0 590 310" fill="none" stroke="currentColor" stroke-width="1.4">
-              <defs>
-                <g id="deck">
-                  <path fill="#1645b5" fill-opacity=".67" d="M58 107 302 6 531 91 288 198Z"/>
-                  <path d="M58 107v7l230 92 243-108v-7M288 198v8M117 83l228 90M178 57l230 89M241 31l228 89M115 130 358 27M173 153 416 48M231 176 474 70"/>
-                </g>
-                <path id="post" d="M0 0v85m-4-2 4 2 4-2"/>
-              </defs>
-              <g stroke="#91bcff" stroke-dasharray="5 6"><path d="M4 181 400 17M128 297 586 93M221 2 580 136M18 132 464 309"/></g>
-              <use href="#deck" y="94"/>
-              <g stroke="#cce2ff" stroke-width="2.6">
-                <use href="#post" x="58" y="116"/><use href="#post" x="115" y="139"/><use href="#post" x="173" y="162"/><use href="#post" x="231" y="185"/><use href="#post" x="288" y="207"/><use href="#post" x="345" y="182"/><use href="#post" x="408" y="155"/><use href="#post" x="469" y="129"/><use href="#post" x="531" y="100"/>
-              </g>
-              <g stroke="#79ffe1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-                <path class="conduit" d="M35 154 159 103 242 138v22l105 42 210-92"/>
-                <path class="conduit" d="M58 173 164 129 209 147v22l138 55 176-78"/>
-              </g>
-              <use class="upper" href="#deck" y="6"/>
-              <g stroke="#fff" stroke-width="2"><path d="M18 65h16m-8-8v16m510 138h16m-8-8v16"/></g>
-            </svg>
-            <span class="meta">Building services / Concept sketch</span>
-          </div>
-          <p class="meta">Jul — Nov 2026</p>
-          <h3>Construction Intern</h3>
+      <figure class="reaction">
+        <div class="sketch" aria-hidden="true"></div>
+        <figcaption>Hydroxide attacks the carbonyl carbon of a generic ester. R and R′ stand for groups that vary.<span class="sr-only"> An electron pair on OH⁻ forms a bond to carbon as the carbonyl π electrons move to oxygen. Only the first step is shown.</span></figcaption>
+      </figure>
+    </div>
+    <div class="dark about">
+      <div class="interests">
+        <h3>One batch.<br> Then what?</h3>
+        <p>At Waterloo, I helped my team make scented soap. I built an Excel calculator so we could compare raw materials, work out how much sodium hydroxide each oil blend needed and check ingredient costs.</p>
+        <a href="#soap">See the soap project ↗</a>
+      </div>
+      <div class="scale-note">
+        <div class="balance" role="img" aria-label="Sensible heat Q equals mass times specific heat at constant pressure times temperature change."></div>
+        <small class="thermal">Sensible heat only · Constant pressure and c<sub>p</sub>, with no reaction or phase change.</small>
+        <p>I’m interested in product R&amp;D and formulation, from food to cosmetics. I want to understand how engineers design reactors around reaction rates, mixing, heat transfer and mass transfer.</p>
+        <p>For mass production, I’d like to learn how engineers use simulation to compare designs and optimize processes to use less energy and waste less material.</p>
+      </div>
+      <div class="profile">
+        <img src="assets/images/yusif-portrait.webp" alt="Yusif Ktaily" loading="lazy" width="890" height="1105">
+        <div><h3>Dubai to Waterloo</h3>
+        <p>I’m a first-year student at Waterloo. I’m Canadian with Palestinian roots. I grew up in Dubai and started here in September 2026. I take a little of home with me when I play Fairouz on the piano.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="dark" id="experience">
+    <div class="landscape stage" aria-hidden="true">
+      <div class="frame">
+        <div class="scene instrument"></div>
+        <div class="scene control"></div>
+        <img class="scene" src="assets/images/mep-ductwork.webp" alt="" loading="lazy" width="1250" height="1375">
+        <img class="scene" src="assets/images/leadership-team.webp" alt="" loading="lazy" width="1280" height="855">
+      </div>
+    </div>
+    <div class="roles">
+      <h2>Experience</h2>
+      <nav class="role-links" aria-label="Experience">
+        <a href="#aj">AJ Construction</a><a href="#pdca">PDCA Group</a><a href="#enerzo">Enerzo</a><a href="#council">Student council</a>
+      </nav>
+    </div>
+    <div class="jobs">
+      <article id="aj">
+        <div class="job-view">
+          <div>
           <p class="employer">AJ Construction Co.</p>
-          <p>I worked with plumbing, electrical and HVAC crews on residential and commercial sites. My work also took me into property management and landscaping.</p>
-        </div></article>
-        <article id="pdca"><div class="job-view">
-          <div class="consulting scene" aria-hidden="true">
-            <svg viewBox="0 0 590 300" fill="none">
-              <g stroke="#174cfa" stroke-width="1.6">
-                <path d="M12 38H86Q150 38 197 104T285 150H577"/>
-                <path d="M12 261H86Q150 261 197 195T285 150"/>
-                <path d="M12 150H300Q371 150 400 95T478 38H577"/>
-                <path d="M12 150H300Q371 150 400 205T478 261H577"/>
-              </g>
-              <g fill="#174cfa"><circle cx="12" cy="38" r="7"/><circle cx="12" cy="150" r="7"/><circle cx="12" cy="261" r="7"/></g>
-              <g fill="#007269"><rect x="569" y="30" width="16" height="16"/><rect x="569" y="142" width="16" height="16"/><rect x="569" y="253" width="16" height="16"/></g>
-              <g class="lens" stroke="#174cfa">
-                <circle cx="293" cy="150" r="102" stroke-dasharray="2 5"/>
-                <circle cx="293" cy="150" r="86" fill="#d9eeff" stroke-width="2"/>
-                <ellipse cx="293" cy="150" rx="55" ry="86"/>
-                <ellipse cx="293" cy="150" rx="22" ry="86"/>
-                <ellipse cx="293" cy="150" rx="86" ry="55"/>
-                <ellipse cx="293" cy="150" rx="86" ry="22"/>
-              </g>
-              <g fill="#0a1731" font-size="20" font-weight="500">
-                <text x="10" y="21">Research</text><text x="10" y="133">Data</text><text x="10" y="243">Standards</text>
-                <g text-anchor="end"><text x="583" y="21">Reports</text><text x="583" y="133">Charts</text><text x="583" y="243">Updates</text></g>
-              </g>
-            </svg>
-            <span class="meta">Research to reporting / Process map</span>
+          <h3>Construction Intern</h3>
+          <p class="meta">Jul — Nov 2026</p>
+          <small>Illustration · Pipework</small>
           </div>
-          <p class="meta">Mar — May 2026</p>
-          <h3>Consulting Intern</h3>
+          <div class="job-copy"><p>I helped coordinate plumbing, electrical and HVAC work on residential and commercial sites. I learned to look at how materials fit together and which trade needs to go first. I also helped with property management and landscaping.</p>
+          </div>
+        </div>
+      </article>
+      <article id="pdca">
+        <div class="job-view">
+          <div>
           <p class="employer">PDCA Group</p>
-          <p>I supported senior consultants with research and data collection, helped prepare charts and reports, and updated project schedules and action trackers.</p>
-        </div></article>
-        <article id="enerzo"><div class="job-view">
-          <img class="job-photo" src="assets/images/mep-ductwork.webp" alt="Ductwork and service lines above a construction site ceiling" loading="lazy" width="1250" height="1375">
-          <p class="meta">Jun — Jul 2025</p>
-          <h3>MEP Engineering Intern</h3>
+          <h3>Consulting Intern</h3>
+          <p class="meta">Mar — May 2026</p>
+          <small>Illustration · Process control</small>
+          </div>
+          <div class="job-copy"><p>I collected and analysed data, researched industry standards and helped prepare charts and reports. Updating schedules and action trackers made me curious about how to spot delays and improve the way work moves through a team.</p>
+          </div>
+        </div>
+      </article>
+      <article id="enerzo">
+        <div class="job-view">
+          <div>
           <p class="employer">Enerzo Electromechanical Contracting L.L.C.</p>
-          <p>On site in Dubai, I joined engineers on inspections and compared mechanical, electrical and plumbing installations with drawings and specifications.</p>
+          <h3>MEP Engineering Intern</h3>
+          <p class="meta">Jun — Jul 2025</p>
+
+          </div>
+          <div class="job-copy"><p>In Dubai, I joined engineers on inspections. I compared mechanical, electrical and plumbing installations with drawings and specifications, following the lines on a plan through the building itself.</p>
           <details class="archive"><summary><span>Open site notebook</span><span>Close site notebook</span></summary>
             <figure><video controls muted preload="none" playsinline poster="assets/images/site-walkthrough-poster.webp" src="assets/video/site-walkthrough.mp4" aria-label="Silent walkthrough of a building under construction"></video><figcaption>Eight seconds on site, looking across the unfinished atrium. Silent video.</figcaption></figure>
             <a href="assets/images/mep-plant-room.webp">Plant room photograph ↗</a>
@@ -137,15 +154,21 @@
             <a href="assets/images/mep-construction-notes.webp">Construction training notes ↗</a>
             <a href="assets/images/internship-certificate.webp">Internship certificate excerpt ↗</a>
           </details>
-        </div></article>
-        <article id="council"><div class="job-view">
-          <img class="job-photo" src="assets/images/leadership-team.webp" alt="Student leadership team at Dubai International Academy" loading="lazy" width="1280" height="855">
-          <p class="meta">Apr 2025 — May 2026</p>
-          <h3>Head Boy</h3>
+          </div>
+        </div>
+      </article>
+      <article id="council">
+        <div class="job-view">
+          <div>
           <p class="employer">Dubai International Academy, Al Barsha</p>
-          <p>I led a council of 44 students and coordinated duties for about 66 prefects. We brought student concerns to school leaders and co-organized UAE National Day and Winter Market for around 1,200 students each.</p>
+          <h3>Head Boy</h3>
+          <p class="meta">Apr 2025 — May 2026</p>
+
+          </div>
+          <div class="job-copy"><p>I led a council of 44 students and coordinated duties for about 66 prefects. We brought student concerns to school leaders and co-organized UAE National Day and Winter Market for around 1,200 students each.</p>
           <details class="archive"><summary><span>View event photographs</span><span>Hide event photographs</span></summary>
             <div class="photos">
+              <a href="assets/images/national-day-students.jpg"><img loading="lazy" src="assets/images/national-day-students.jpg" alt="Students gathered for UAE National Day" width="1600" height="1066"></a>
               <a href="assets/images/headship-stall.webp"><img loading="lazy" src="assets/images/headship-stall.webp" alt="Student leadership stall" width="1086" height="724"></a>
               <a href="assets/images/national-day-performance.jpg"><img loading="lazy" src="assets/images/national-day-performance.jpg" alt="National Day stage performance" width="1600" height="1066"></a>
               <a href="assets/images/national-day-hospitality.jpg"><img loading="lazy" src="assets/images/national-day-hospitality.jpg" alt="Cultural activities on National Day" width="1600" height="1066"></a>
@@ -154,50 +177,46 @@
               <a href="assets/images/popcorn-fundraiser.webp"><img loading="lazy" src="assets/images/popcorn-fundraiser.webp" alt="Pop-Up Popcorn fundraiser" width="1000" height="1333"></a>
             </div>
           </details>
-        </div></article>
-      </div>
-    </div>
-    </div>
-  </section>
-  <section id="journey" class="dark">
-    <div class="wrap block">
-      <div class="rail meta"><span>02 / My journey</span><span>Dubai → Waterloo</span></div>
-      <h2>My journey<span>.</span></h2>
-      <div class="story">
-        <div class="chapters">
-          <article><div class="chapter-photo"><img src="assets/images/yusif-portrait.webp" alt="Yusif Ktaily" loading="lazy" width="890" height="1105"></div><div class="chapter-copy"><span class="meta">01 / Roots</span><h3>Growing up in Dubai.</h3><p>I’m Canadian, with Palestinian roots. In Dubai, I grew up bringing a bit of home into everyday life. I still do that when I sit down at the piano to play Fairouz.</p></div></article>
-          <article><div class="chapter-photo"><img src="assets/images/national-day-students.jpg" alt="Students gathered for UAE National Day" loading="lazy" width="1600" height="1066"></div><div class="chapter-copy"><span class="meta">02 / School</span><h3>National Day in Dubai.</h3><p>At Dubai International Academy, I helped bring our school together for UAE National Day. We coordinated student teams, cultural activities and performances for about 1,200 students.</p></div></article>
-          <article><div class="chapter-photo"><img src="assets/images/volumetric-flask.webp" alt="Volume and tolerance markings on a laboratory flask" loading="lazy" width="645" height="640"></div><div class="chapter-copy"><span class="meta">03 / Waterloo</span><h3>The chemistry of everyday things.</h3><p>In September 2026, I started chemical engineering at Waterloo. I’m drawn to the chemistry of fragrances and flavours. In the long run, I want to help make clean water, nutritious food and quality healthcare accessible to everyone.</p></div></article>
+          </div>
         </div>
+      </article>
+    </div>
+  </section>
+  <section id="toolkit" class="dark">
+    <div class="kit">
+      <h2>Toolkit</h2>
+      <p>Choose a tool to see how I use it.</p>
+      <div class="tools">
+        <details open name="tools"><summary>Python</summary><p>I used Python and Pygame to connect the upgrade shop to live gameplay, from tracking points to handling a collision.</p><a href="#snake">Snake Survivors ↗</a></details>
+        <details name="tools"><summary>NumPy</summary><p>I use arrays to work with numerical data and apply the same calculation across a set of values.</p></details>
+        <details name="tools"><summary>Excel</summary><p>I built a worksheet to compare blends of oils and calculate the sodium hydroxide requirement for each formulation.</p><a href="#calculator">Formulation calculator ↗</a></details>
+        <details name="tools"><summary>SolidWorks</summary><p>I modelled a logo stamp and laid out its dimensions, face and handle in a technical drawing.</p><a href="#stamp">Logo stamp ↗</a></details>
+        <details name="tools"><summary>Git</summary><p>I worked alongside three teammates on our game, committing my upgrade system and merging changes from the shared project.</p><a href="#snake">Snake Survivors ↗</a></details>
+        <details name="tools"><summary>Pygame</summary><p>I used the game loop to keep the player’s score and time intact when an upgrade lets them recover.</p><a href="#snake">Snake Survivors ↗</a></details>
       </div>
     </div>
   </section>
-  <section id="toolkit" class="wrap block">
-    <div class="rail meta"><span>03 / Toolkit</span><span>Tools in practice</span></div>
-    <h2>Toolkit<span>.</span></h2>
-    <div class="tools">
-      <details open name="tools"><summary>Python</summary><p>I used Python and Pygame to connect the upgrade shop to live gameplay, from tracking points to handling a collision.</p><a href="#snake">Snake Survivors ↗</a></details>
-      <details name="tools"><summary>NumPy</summary><p>I use arrays to work with numerical data and apply the same calculation across a set of values.</p></details>
-      <details name="tools"><summary>Excel</summary><p>I built a worksheet to compare blends of oils and calculate the sodium hydroxide requirement for each formulation.</p><a href="#calculator">Formulation calculator ↗</a></details>
-      <details name="tools"><summary>SolidWorks</summary><p>I modelled a logo stamp and laid out its dimensions, face and handle in a technical drawing.</p><a href="#stamp">Logo stamp ↗</a></details>
-      <details name="tools"><summary>Git</summary><p>I worked alongside three teammates on our game, committing my upgrade system and merging changes from the shared project.</p><a href="#snake">Snake Survivors ↗</a></details>
-      <details name="tools"><summary>Pygame</summary><p>I used the game loop to keep the player’s score and time intact when an upgrade lets them recover.</p><a href="#snake">Snake Survivors ↗</a></details>
-    </div>
-  </section>
-  <section id="projects" class="wrap block">
-    <div class="rail meta"><span>04 / Selected projects</span><span>07 studies</span></div>
-    <h2>Projects<span>.</span></h2>
+  <section id="projects">
+    <div class="equipment drawing-layer" aria-hidden="true"></div>
+    <div class="train" aria-hidden="true"></div>
+    <h2>Projects</h2>
+    <p class="process-note">Equipment illustration · Conceptual flow only</p>
     <div class="studies">
       <details id="soap">
         <summary><span>Soap formulation</span><small>Product design</small></summary>
         <div class="spread">
-          <article><a class="product" href="assets/images/vanilla-snowfall.jpg"><img loading="lazy" src="assets/images/vanilla-snowfall.jpg" alt="Vanilla Snowfall snowflake bar and packaging, photographed by the CHE 180 team" width="1080" height="1440"></a>
+          <article><a class="product" href="assets/images/vanilla-snowfall.jpg"><img loading="lazy" src="assets/images/vanilla-snowfall.jpg" alt="Vanilla Snowfall snowflake bar and packaging, photographed by the CHE 180 team" width="1080" height="1440"><span>Vanilla Snowfall · CHE 180 team photo</span></a>
             <h3>Soap formulation</h3><p class="tags"><span>CHE 180</span><span>Team project</span><span>Sep – Dec 2026</span></p>
-            <p>How do you get from a fragrance idea to a bar of soap? Our design team proposed a cold-process formulation with two scents, vintage oak and smoked vanilla.</p>
+            <p>Our team proposed a cold-process soap scented with vintage oak and smoked vanilla. I built the oil-blend calculator, helped make the bars and designed a logo stamp in SolidWorks.</p>
           </article>
-          <article><a class="product" href="assets/images/soap-pair.jpg"><img loading="lazy" src="assets/images/soap-pair.jpg" alt="Two finished snowflake bars, CHE 180 group photo submission" width="975" height="1300"></a><h3>From oils to a bar</h3>
-            <p>Our proposal called for 500 g of oils. I built the blend calculator, helped produce the scented soap and designed a stamp for the finished bar. Our manufacturing work included following the safety data sheet for sodium hydroxide.</p>
-            <p>The package reads “Vanilla Snowfall” and lists smoked vanilla and vintage oak. Both photos come from our CHE 180 team’s submission.</p>
+          <article><a class="product" href="assets/images/soap-pair.jpg"><img loading="lazy" src="assets/images/soap-pair.jpg" alt="Two finished snowflake bars, CHE 180 group photo submission" width="975" height="1300"><span>Finished bars · CHE 180 team photo</span></a><h3>From oils to a bar</h3>
+            <p>Our oils contain triglycerides, each with three ester groups. In saponification, they react with sodium hydroxide to form glycerol and fatty acid salts (soap). We followed the sodium hydroxide safety data sheet during production.</p>
+            <p>I’d want to check mixing and heat removal before scaling up. Our calculations describe a batch with 500 g of oils.</p>
+          </article>
+          <article><figure class="chart"><img loading="lazy" src="assets/oil-blend.svg" width="760" height="560" alt="500 g of oils. Flax 44.56%, coconut 24.62%, rice bran 19.91% and castor 10.92%, rounded."></figure>
+            <h3>What changes with the blend?</h3>
+            <p>I held the oil mass at 500 g to compare blends. The four shares add up to 100.01% because each is rounded separately.</p>
+            <p>Before using the worksheet to cost a batch, I’d match each price to the right oil and convert volume prices to a cost per gram. Packaging, labour and energy would also count.</p>
           </article>
         </div>
       </details>
@@ -208,7 +227,10 @@
             <h3>Logo stamp</h3><p class="tags"><span>SolidWorks</span><span>3D printing</span><span>Oct 2026</span></p>
             <p>For our soap project I designed a handheld stamp in SolidWorks. A small raised logo on the base carries the design onto the bar.</p>
           </article>
-          <article><div class="plate diameter">Ø 30 <sub>mm</sub></div><h3>Reading the drawing</h3>
+          <article><figure class="stamp-face">
+              <div><img loading="lazy" src="assets/images/stamp-drawing.png" alt="Underside view of the circular stamp with the raised logo centred on the face" width="1584" height="1224"></div>
+              <figcaption>Ø 30 mm · Underside detail</figcaption>
+            </figure><h3>Reading the drawing</h3>
             <p>The circular face is 30 mm across. The front view shows the handle and base, while the underside view shows how the logo fits the available space. I designed the part for 3D printing.</p>
             <a href="assets/images/stamp-drawing.png">Inspect the full drawing ↗</a>
           </article>
@@ -218,21 +240,21 @@
         <summary><span>Formulation calculator</span><small>Excel</small></summary>
         <div class="spread">
           <article><a data-view="worksheet" class="sheet" href="assets/images/formulation-calculator.png" target="_blank" rel="noopener">
-              <span class="meta">Team worksheet / Detail</span>
-              <img loading="lazy" src="assets/images/blend-detail.png" alt="Coconut, castor, flax and rice bran oil blend percentages for 500 g of oils" width="782" height="206">
+
+              <img loading="lazy" src="assets/oil-blend.svg" alt="CHE 180 oil blend, 500 g. Flax 44.56%, coconut 24.62%, rice bran 19.91% and castor 10.92%." width="760" height="560">
               <span>View worksheet screenshot ↗</span>
             </a>
             <h3>Formulation calculator</h3><p class="tags"><span>Excel</span><span>CHE 180</span><span>Fall 2026</span></p>
-            <p>In our CHE 180 team worksheet, changing the blend changes the calculation. I built an Excel tool that let our team compare oils while keeping the total oil mass fixed at 500 g.</p>
+            <p>I built an Excel tool so our team could change the mix of four oils while keeping the batch at 500 g of oil. That let us compare formulations on the same basis.</p>
           </article>
           <article><figure class="diagram blend">
               <figcaption class="meta">Oil blend / 500 g</figcaption>
               <div class="blend-bar" aria-hidden="true"></div>
               <dl><dt>Coconut</dt><dd>24.62%</dd><dt>Castor</dt><dd>10.92%</dd><dt>Flax</dt><dd>44.56%</dd><dt>Rice bran</dt><dd>19.91%</dd></dl>
-              <small>CHE 180 team worksheet · Rounded shares</small>
+              <small>CHE 180 · Rounded shares total 100.01%</small>
             </figure><h3>One blend, two checks</h3>
-            <p>Each oil accounts for a share of the total. I converted those shares to masses and used the individual oils’ saponification values to calculate the blend’s sodium hydroxide requirement.</p>
-            <p>The team worksheet compares coconut, castor, flax and rice bran oils. The figures are design calculations, separate from measurements of a finished bar.</p>
+            <p>Each oil accounts for a share of the total. I converted those shares to masses and applied each oil’s sodium hydroxide factor. The worksheet then reduces the calculated amount by 5%.</p>
+            <p>These are design calculations. The original cost columns use prices per 100 mL with masses in grams, and two oils have mismatched prices.</p>
           </article>
         </div>
       </details>
@@ -244,7 +266,7 @@
               <figcaption>Gameplay · CHE 120 team presentation</figcaption>
             </figure>
             <h3>Snake Survivors</h3><p class="tags"><span>Python</span><span>Pygame</span><span>Git</span><span>Nov – Dec 2026</span></p>
-            <p>Our four-person team built a roguelike take on Snake. The goal is to survive ten minutes as enemies close in. Food makes the snake grow and earns experience, so getting stronger also makes it harder to move.</p>
+            <p>Our four-person team built a roguelike take on Snake. I wrote the upgrade shop and the logic that decides what happens after a collision. Players have to survive ten minutes as enemies close in and the snake grows.</p>
           </article>
           <article>
             <figure class="game-shot">
@@ -252,7 +274,7 @@
               <figcaption>Upgrade shop · CHE 120 team presentation</figcaption>
             </figure>
             <h3>Building the shop</h3>
-            <p>I built the shop and connected eight equippable upgrades to gameplay. Players earn points as they level up and spend them between runs.</p>
+            <p>I connected eight upgrades to the game loop. Players earn points as they level up and spend them between runs.</p>
             <p>Here, Spare Skin adds a life and Slick Scales increases movement speed. I made it possible to switch an upgrade off and back on without paying for it twice.</p>
           </article>
           <article><figure class="diagram upgrades">
@@ -266,7 +288,7 @@
               <small>Three of eight upgrades · Score and time carry over on recovery.</small>
             </figure><h3>Keeping a run alive</h3>
             <p>I wrote the recovery logic for collisions. An enemy hit can use up armour. Crashing into a wall or the snake’s own body costs a life.</p>
-            <p>If a player has a life or a revive left, the snake returns with space to move. The timer and score continue from where the player left off.</p>
+            <p>Working with three teammates taught me to think about what my code changes elsewhere. For debugging, I can break recovery into two checks. The snake needs a new position, and the score and timer need to stay intact.</p>
           </article>
         </div>
       </details>
@@ -277,22 +299,25 @@
             <h3>Galvanic cell</h3><p class="tags"><span>IB Chemistry</span><span>Excel</span><span>Apr 2026</span></p>
             <p>How much does concentration affect cell voltage? I prepared five copper sulfate solutions from 0.10 to 0.50 mol/L and took measurements across 25 trials with a zinc–copper cell.</p>
           </article>
-          <article><a class="drawing" href="assets/images/voltage-graph.webp"><img loading="lazy" src="assets/images/voltage-graph.webp" alt="Mean voltage against log copper ion concentration with overlapping uncertainty bars" width="1088" height="660"></a>
-            <h3>A small shift in voltage</h3>
-            <p>Mean voltage rose from about 1.01 to 1.04 V. My Excel fit against logarithmic concentration gave R² = 0.7947. The uncertainty bars overlap, so some concentrations were difficult to distinguish.</p>
+          <article><a class="drawing" href="assets/voltage-plot.svg"><img loading="lazy" src="assets/voltage-plot.svg" alt="Corrected plot of rounded mean voltage against log₁₀ of Cu²⁺ concentration relative to 1 mol/L. In order from 0.10 to 0.50 mol/L in 0.10 steps, the means and reported uncertainties in volts are 1.01 ± 0.01, 1.01 ± 0.02, 1.02 ± 0.01, 1.03 ± 0.01 and 1.04 ± 0.01." width="720" height="626"></a>
+            <h3>Cell voltage</h3>
+            <p>I averaged five readings per solution. The means rose from 1.006 to 1.044 V. For the blue line, I used the report’s means rounded to 0.01 V and base-10 logs rounded to three decimals (R² = 0.7947). With both unrounded, R² is 0.9034.</p>
+            <p>I realigned the voltage bars with the report. The largest uncertainty is ±0.02 V at 0.20 mol/L. These aren’t confidence intervals. I omitted the incomplete horizontal bars.</p>
+            <a href="assets/images/voltage-graph.webp">Original chart with misaligned bars ↗</a>
           </article>
         </div>
       </details>
       <details id="golf">
         <summary><span>Golf-club collisions</span><small>Mechanics</small></summary>
         <div class="spread">
-          <article><a class="drawing" href="assets/images/golf-experiment.webp"><img loading="lazy" src="assets/images/golf-experiment.webp" alt="Labelled pivot, protractor, golf club, ball, camera and photogate" width="1345" height="1011"></a>
+          <article><a class="drawing" href="assets/images/golf-experiment.webp"><img loading="lazy" src="assets/images/golf-experiment.webp" alt="Original annotated pendulum rig, with club, protractor, ball and timing apparatus. Some equipment pointers are imprecise." width="1345" height="1011"></a>
             <h3>Golf-club collisions</h3><p class="tags"><span>IB Physics</span><span>Photogate</span><span>Apr 2026</span></p>
             <p>I suspended a golf club as a pendulum and varied its release angle from 10° to 80°. I used a photogate and video to measure motion across 40 collisions at eight angles.</p>
           </article>
-          <article><a class="drawing" href="assets/images/golf-results.webp"><img loading="lazy" src="assets/images/golf-results.webp" alt="Restitution values at eight release angles with a descriptive polynomial curve" width="1382" height="836"></a>
-            <h3>What the curve can tell us</h3>
-            <p>My calculated coefficients of restitution ranged from about 0.19 to 0.55. The curve shown describes the points. A separate linearised fit was weak (R² ≈ 0.23), leaving alignment and repeatability as questions for another trial.</p>
+          <article><a class="drawing" href="assets/images/golf-results.webp"><img loading="lazy" src="assets/images/golf-results.webp" alt="Dimensionless restitution estimates at eight angles from 10° to 80°. The dotted fifth-degree curve has R² = 0.9559. Printed coefficients are rounded." width="1382" height="836"></a>
+            <h3>Reading the curve</h3>
+            <p>I estimated restitution (0.19–0.55) from ball exit speed and the club’s swing angles before and after impact. The fifth-degree curve describes eight points (R² = 0.9559). Its printed coefficients are too rounded to reproduce the curve.</p>
+            <p>The model assumes a straight impact and a simple pendulum. A separate linear fit against the ratio of outgoing to incoming club speed was weak (R² ≈ 0.23).</p>
           </article>
         </div>
       </details>
@@ -312,10 +337,28 @@
       </details>
     </div>
   </section>
-  <section id="playground" class="dark">
-    <div class="wrap block">
-      <div class="rail meta"><span>05 / Playground</span><span>Illustrative simulation</span></div>
-      <h2>Mixing lab<span>.</span></h2>
+  <section id="playground" aria-label="Playground">
+    <h2>Playground</h2>
+    <div class="atlas" aria-label="Project explorer">
+      <a href="#lab"><canvas id="mix-preview" width="690" height="500" aria-hidden="true"></canvas>Mixing lab<small>Illustrative simulation</small></a>
+      <a href="#soap"><img loading="lazy" src="assets/images/vanilla-snowfall.jpg" alt="">Vanilla Snowfall<small>CHE 180 · Team photograph</small></a>
+      <a href="#stamp"><img loading="lazy" src="assets/images/stamp-drawing.png" alt="">Logo stamp<small>SolidWorks drawing</small></a>
+      <a href="#snake"><img loading="lazy" src="assets/images/snake-game.png" alt="">Snake Survivors<small>CHE 120 · Team gameplay</small></a>
+      <a href="#robotics"><img loading="lazy" src="assets/images/robot-competition.webp" alt="">Soccer robot<small>Team competition</small></a>
+      <a href="#galvanic"><img loading="lazy" src="assets/images/galvanic-cell.webp" alt="">Galvanic cell<small>Voltage experiment</small></a>
+      <a href="#golf"><img loading="lazy" src="assets/images/golf-experiment.webp" alt="">Golf-club collisions<small>Physics experiment</small></a>
+      <a href="#calculator"><img loading="lazy" src="assets/oil-blend.svg" alt="">Oil blend<small>CHE 180 · Team worksheet</small></a>
+    </div>
+    <div class="stepper">
+      <button type="button" aria-label="Previous item">←</button>
+      <span aria-live="polite">Drag to explore</span>
+      <button type="button" aria-label="Next item">→</button>
+    </div>
+  </section>
+  <section id="lab" class="dark">
+    <div class="wrap">
+      <p>Illustrative simulation</p>
+      <h2>Mixing lab</h2>
       <div class="lab">
         <div class="vessel">
           <canvas id="mix" tabindex="0" role="img" aria-label="Illustrative mixing field. Select a point or use arrow keys to position the injector and Space to add dye." aria-describedby="instructions" width="820" height="540"></canvas>
@@ -329,18 +372,25 @@
           <div class="actions">
             <button id="dye">Add dye</button><button id="pause">Pause</button><button id="reset">Reset</button>
           </div>
-          <p class="lab-note">Relative settings for a two-dimensional model. Bright dye shows higher concentration. White streaks trace the flow.</p>
+          <p class="lab-note">Illustrative 2D model · Amber shows relative dye intensity. Lines trace the imposed flow. The sliders set relative strengths. The impeller is symbolic. No measured data or CFD predictions.</p>
         </div>
       </div>
     </div>
   </section>
 </main>
-<footer id="contact">
-  <div class="wrap block">
-    <div class="rail meta"><span>06 / Contact</span><a href="#home">Back to top ↑</a></div>
-    <div class="closing"><div><h2>Get in<br>touch<span>.</span></h2>
-    <a class="email" href="mailto:yktaily@uwaterloo.ca">yktaily@uwaterloo.ca ↗</a>
-    </div><div class="coil" aria-hidden="true"><img src="assets/flow-still.webp" loading="lazy" alt="" width="1161" height="1161"></div></div><p class="seeking"><i></i>Seeking Winter 2027 co-op</p><div class="social"><a href="https://www.linkedin.com/in/yusif-ktaily/">LinkedIn ↗</a><a href="https://github.com/yktaily">GitHub ↗</a>
+<footer id="contact" class="stage">
+  <div class="intake" aria-hidden="true"></div>
+  <div class="blue frame">
+    <div class="plant drawing-layer" aria-hidden="true"></div>
+    <div class="closing">
+      <h2>Let’s work<br>together.</h2>
+      <p>Seeking Winter 2027 co-op</p>
+      <p>I’d like to join a team working on product development, industrial scale-up or sustainable energy systems.</p>
+    </div>
+    <div class="social">
+      <a href="mailto:yktaily@uwaterloo.ca">yktaily@uwaterloo.ca ↗</a>
+      <a href="https://www.linkedin.com/in/yusif-ktaily/">LinkedIn ↗</a>
+      <a href="https://github.com/yktaily">GitHub ↗</a>
       <a href="assets/documents/Yusif-Ktaily-Resume-2026-12.pdf" download="Yusif-Ktaily-Resume.pdf">Download résumé ↓</a>
     </div>
   </div>
@@ -363,10 +413,10 @@
     <button id="zoom" aria-pressed="false">Zoom in +</button>
   </div>
   <div class="paper" tabindex="0" role="region" aria-label="Enlarged screenshot" aria-describedby="pan-hint">
-    <img alt="CHE 180 team worksheet. Four oil shares total 500 grams. The lower rows show the calculated quantities." loading="lazy" src="assets/images/formulation-calculator.png" width="3074" height="722">
+    <img alt="CHE 180 team worksheet for 500 g of oils. Original cost columns contain price and unit errors." loading="lazy" src="assets/images/formulation-calculator.png" width="3074" height="722">
   </div>
   <div class="wrap viewer-caption">
-    <p id="image-credit">CHE 180 team worksheet · Screenshot</p>
+    <p id="image-credit">CHE 180 team · Original worksheet. Cost columns contain errors.</p>
     <p id="pan-hint" hidden>Swipe or scroll sideways, or use the arrow keys.</p>
   </div>
 </dialog>

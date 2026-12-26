@@ -1,52 +1,55 @@
 (() => {
   const canvas=document.querySelector('#flow'), button=document.querySelector('#motion');
-  if (!canvas.transferControlToOffscreen || !window.Worker) return;
+  const hero=document.querySelector('#home');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const worker=new Worker('stream.js');
-  const surface=canvas.transferControlToOffscreen();
-  let paused=reduced.matches, visible=true, dx=0,dy=0, last=0;
-  let ready=false, busy=false, frame, size=0, dirty=true;
-  function draw(now) {
-    cancelAnimationFrame(frame);
-    if(!visible || document.hidden || !ready || busy || (paused&&!dirty)) return;
-    if(now-last<31 && !dirty) {frame=requestAnimationFrame(draw);return;}
-    const dt=paused?0:Math.min(.065,(now-last)/1000);
-    last=now;busy=true;dirty=false;
-    worker.postMessage({size,scroll:Math.min(1,scrollY/innerHeight),dx,dy,dt,reduced:reduced.matches});
-  }
-  function requestDraw(){
-    dirty=true;
-    draw(performance.now());
-  }
-  worker.onmessage=({data})=>{
-    if(data==='fallback'){
-      canvas.parentElement.classList.remove('live');
-      button.hidden=true;ready=false;return;
+  let paused=reduced.matches,visible=false,time=0,stamp=0,frame;
+  let x=0,y=0,dx=0,dy=0;
+  const draw=moleculeRenderer(canvas);
+  canvas.parentElement.classList.add('live');
+  function render(now){
+    if (!visible || document.hidden)return;
+    if (paused || now-stamp>=31){
+      if(!paused)time+=Math.min(.05,(now-stamp)/1000);
+      stamp=now;
+      x+=(dx-x)*(paused?1:.12);y+=(dy-y)*(paused?1:.12);
+      draw({time,dx:x,dy:y,scroll:paused||reduced.matches?0:parseFloat(hero.style.getPropertyValue('--p'))||0,
+        intro:paused?0:Math.max(0,1-time/1.3)**2,reduced:paused});
     }
-    if(data==='ready'){
-      ready=true;button.hidden=false;requestDraw();return;
-    }
-    canvas.parentElement.classList.add('live');
-    busy=false;
-    if(!paused||dirty)frame=requestAnimationFrame(draw);
-  };
-  const label=()=>{
+    if(!paused)frame=requestAnimationFrame(render);
+  }
+  function redraw(){cancelAnimationFrame(frame);render(performance.now())}
+  function state(){
+    document.documentElement.classList.toggle('still',paused);
+    window.dispatchEvent(new Event('blueprintstate'));
+    button.hidden=false;
     button.textContent=paused?'▷':'Ⅱ';
-    button.setAttribute('aria-label',(paused?'Play':'Pause')+' flow animation');
-  };
+    button.setAttribute('aria-label',(paused?'Play':'Pause')+' blueprint animation');
+    redraw();
+  }
+  const clamp=n=>Math.max(-.72,Math.min(n,.72));
   canvas.onpointermove=e=>{
+    if(paused)return;
     const r=canvas.getBoundingClientRect();
-    dx=(e.clientX-r.left)/r.width-.5;dy=(e.clientY-r.top)/r.height-.5;
+    dx=clamp((e.clientX-r.left)/r.width-.5);dy=clamp((e.clientY-r.top)/r.height-.5);
   };
-  canvas.onpointerleave=()=>{dx=dy=0;};
-  button.onclick=()=>{paused=!paused;label();if(!paused)requestDraw();};
-  reduced.addEventListener('change',()=>{paused=reduced.matches;label();requestDraw();});
-  document.addEventListener('visibilitychange',requestDraw);
+  canvas.onpointerleave=()=>{dx=dy=0};
+  canvas.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Home'].includes(e.key))return;
+    e.preventDefault();
+    if(e.key==='Home')dx=dy=0;
+    dx=clamp(dx+(e.key==='ArrowLeft'?-.15:e.key==='ArrowRight'?.15:0));
+    dy=clamp(dy+(e.key==='ArrowUp'?-.15:e.key==='ArrowDown'?.15:0));
+    redraw();
+  };
+  button.onclick=()=>{paused=!paused;state()};
+  reduced.addEventListener('change',()=>{paused=reduced.matches;state()});
+  document.addEventListener('visibilitychange',redraw);
   new ResizeObserver(([e])=>{
-    size=Math.min(1400,Math.round(e.contentRect.width*Math.min(devicePixelRatio,2)));
-    requestDraw();
+    const ratio=Math.min(2,devicePixelRatio);
+    canvas.width=Math.round(e.contentRect.width*ratio);
+    canvas.height=Math.round(e.contentRect.height*ratio);
+    redraw();
   }).observe(canvas);
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)requestDraw();}).observe(canvas);
-  label();
-  worker.postMessage({canvas:surface},[surface]);
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;redraw()}).observe(canvas);
+  state();
 })();

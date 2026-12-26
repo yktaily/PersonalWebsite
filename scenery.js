@@ -1,0 +1,276 @@
+// One drawing vocabulary from bond to pipe to plant. The equipment and signal
+// paths are illustrative, not employer facilities or operating specifications.
+(() => {
+  const q=s=>document.querySelector(s);
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const path=(d,c='')=>'<path class="'+c+'" d="'+d+'"/>';
+  const group=(x,y,g,s=1,c='')=>'<g class="'+c+'" transform="translate('+x+' '+y+') scale('+s+')">'+g+'</g>';
+  const text=(x,y,t,c='')=>'<text class="'+c+'" x="'+x+'" y="'+y+'">'+t+'</text>';
+  const rect=(x,y,w,h,r=0,c='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" class="'+c+'"/>';
+  const circle=(x,y,r,c='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+c+'"/>';
+  const mount=(selector,w,h,body,fit='meet')=>{
+    q(selector).innerHTML='<svg aria-hidden="true" focusable="false" class="draft" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid '+fit+'">'+body+'</svg>';
+  };
+  const hatch='<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#80adc7" stroke-width="2"/></pattern><linearGradient id="steel"><stop stop-color="#426d8b"/><stop offset=".18" stop-color="#c2d7e2"/><stop offset=".33" stop-color="#81a3b6"/><stop offset=".72" stop-color="#375e81"/><stop offset="1" stop-color="#173453"/></linearGradient><marker id="arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#a64d1f" stroke="none"/></marker></defs>';
+  const cross=(x,y)=>group(x,y,path('M-9 0H9M0 -9V9','fine'));
+  const dial=(x,y,r)=>group(x,y,circle(0,0,r,'fine')+circle(0,0,r*.93,'guide')+
+    repeat(60,i=>'<g transform="rotate('+i*6+')">'+path('M0 '+(-r)+'v'+(i%5?5:13),'fine')+'</g>'));
+  const line=d=>path(d,'outline')+path(d,'bore')+path(d,'fluid');
+  function flange(x,y,rotate=0){
+    return group(x,y,'<g transform="rotate('+rotate+')">'+rect(-10,-22,8,44,1,'plate')+rect(2,-22,8,44,1,'plate')+
+      path('M-14 -16H14M-14 16H14','bold')+'</g>');
+  }
+  function valve(x,y){
+    return group(x,y,path('M-28 -18L28 18V-18L-28 18Z','plate')+circle(0,0,7,'highlight')+
+      path('M0 -7V-54M-19 -52H19M-11 -25H11M-12 -30H12','bold')+
+      rect(-22,-58,44,7,3,'plate')+flange(-42,0)+flange(42,0));
+  }
+  function gauge(x,y,label){
+    return group(x,y,path('M0 0V-54M-8 -26H8M-8 -32H8','bold')+
+      circle(0,-92,39,'plate')+circle(0,-92,33,'fine')+
+      repeat(17,i=>'<g transform="translate(0 -92) rotate('+(i*15-120)+')">'+path('M0 -32v'+(i%4?4:8))+'</g>')+
+      group(0,-92,path('M-6 7L16 -20','needle'))+circle(0,-92,3,'highlight')+text(0,-73,label,'small'));
+  }
+  function vessel(x,y,s,trays=0){
+    const h=trays?340:208;
+    const wall=rect(-63,0,126,h,53,'shell');
+    const ribs=repeat(trays||6,i=>path('M-61 '+(46+i*(h-84)/((trays||6)-1))+'h122','fine'));
+    const feet=path('M-44 '+(h-13)+'v44h-7h18M44 '+(h-13)+'v44h-7h18','bold');
+    const detail=trays?
+      repeat(trays,i=>group(-58,44+i*(h-84)/(trays-1),path(i%2?'M10 0h104v16M6 0v-12':'M0 0h106v16M111 0v-12','bold')))+
+      path('M-12 307V33','fluid')+path('M13 33V307','liquid'):
+      rect(-18,-53,36,42,5,'shell')+rect(-23,-15,46,8,1,'plate')+path('M0 -7V158M-46 100v67M46 100v67','bold')+
+      repeat(2,i=>group(0,102+i*51,path('M-33 -6Q-28 7 0 0T33 6L30 -4Q24 -10 0 0T-33 -6Z','highlight'),1,'rotor'))+
+      path('M-49 87q25 -5 48 0t51 0M-70 47V157Q-70 214 0 214T70 157V47','bold');
+    return group(x,y,wall+ribs+feet+detail+
+      path('M-71 43H71M-71 48H71M-71 '+(h-44)+'H71M-71 '+(h-49)+'H71','bold')+
+      rect(-21,h*.58,42,16,2,'plate')+text(0,h*.58+12,trays?'T':'R','small'),s);
+  }
+  function exchanger(x,y,s,backwards=false){
+    return group(x,y,rect(0,0,208,69,30,'shell')+
+      repeat(6,i=>path('M23 '+(14+i*8)+'H185','fine'))+
+      repeat(5,i=>path('M'+(48+i*28)+' '+(i%2?0:69)+'v'+(i%2?48:-48),'bold'))+
+      path(backwards?'M207 35H0':'M0 35H207','fluid')+
+      path('M35 69V88H21M174 69V88H188M65 0V-22M144 69V92','bold')+
+      group(25,34,flange(0,0),1.7)+group(183,34,flange(0,0),1.7),s);
+  }
+  function pump(x,y,s){
+    return group(x,y,path('M-20 21L-38 40H38L20 21Z','plate')+circle(0,0,32,'plate')+
+      group(0,0,repeat(6,i=>'<g transform="rotate('+i*60+')">'+path('M0 -5Q-13 -13 0 -25','bold')+'</g>'),1,'turning')+
+      circle(0,0,6,'highlight'),s);
+  }
+
+  // Construction marks frame the same carbonyl centre used in the next sketch.
+  mount('.hero-draft',1440,900,hatch+
+    group(720,461,group(0,0,dial(0,0,210)+circle(0,0,240,'guide')+path('M-345 0H345M0 -236V236','guide'),1,'orbit'))+
+    path('M63 450H378L521 382M1377 450H1110L956 511','fine')+
+    cross(378,450)+cross(1110,450)+text(186,430,'C₄H₈O₂','formula')+text(1235,431,'ETHYL ACETATE')+
+    path('M62 256V613M1378 256V613','fine')+
+    repeat(26,i=>path('M62 '+(263+i*14)+'h'+(i%5?6:16)+'M1378 '+(263+i*14)+'h-'+(i%5?6:16),'fine')));
+  mount('.sketch',560,400,
+    '<defs><linearGradient id="seam" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="400"><stop stop-color="#fff3da"/><stop stop-color="#164679"/></linearGradient></defs>'+
+    path('M22 196H152M403 196H474M237 374V393','guide')+dial(237,196,158)+
+    path('M111 264L237 193M237 193L344 255M390 254L492 194M229 195V95M245 195V95','bond')+
+    text(88,284,'R','chem')+text(237,82,'O','chem')+text(367,278,'O','chem')+text(516,203,'R′','chem')+
+    text(237,359,'O','chem reactant')+text(271,359,'H','chem reactant')+text(297,334,'−','chem reactant')+
+    circle(217,321,3.1,'electron')+circle(227,317,3.1,'electron')+
+    path('M222 319Q170 260 237 193','attack')+path('M245 153Q309 118 254 73','attack')+
+    path('M270 65L306 34H432','fine')+text(389,24,'carbonyl','script')+
+    cross(22,196)+path('M390 230L455 266H539','guide')+cross(539,266));
+  // Hand-lettered sensible heat balance for a constant specific heat.
+  mount('.balance',490,135,
+    '<g transform="translate(55 21) rotate(-4 160 50)" class="hand">'+
+    path('M37 15C12 0 -9 62 14 73S67 24 42 14L36 14M24 56Q44 87 59 79M84 40L122 38M81 55L119 53M152 36L144 70Q169 12 165 55L163 70Q191 9 187 57L186 68Q191 72 197 65M241 39Q232 24 216 46T232 66L244 55M253 63L245 103M251 77Q276 48 269 72Q265 90 250 87M294 68L326 10L337 66L294 68M346 13L403 9M377 12L362 75')+
+    path('M124 93Q281 86 412 90','fine')+'</g>');
+
+  // An orthogonal process line grows from the sketch. Pipe casing, fluid,
+  // centre lines and instrument signals have distinct line weights.
+  const rack=repeat(9,i=>group(92+i*182,228,
+    path('M0 0V451M12 0V451M0 7H182M0 137H182M0 290H182M0 445H182M12 275L182 145M12 146L182 275','fine')+
+    rect(-8,445,30,10,1,'shade')));
+  const section='M1690 506H1000Q963 506 963 467V398Q963 361 926 361H510Q474 361 474 398V447Q474 483 438 483H-90';
+  mount('.instrument',1600,930,
+    group(0,0,rack,1,'far')+
+    path('M-20 405H1610M-20 565H1610M-20 579H1610M360 155V718M1200 155V718','guide')+
+    group(0,0,line('M-60 556H1070Q1111 556 1111 515V335H1690')+valve(1278,335)+flange(262,556),1,'rear')+
+    line(section)+valve(349,483)+gauge(595,361,'PI')+group(817,361,valve(0,0),1.42)+gauge(1163,506,'TI')+pump(1290,506,1.4)+
+    flange(717,361)+flange(1070,506)+flange(474,423,90)+flange(963,435,90)+
+    path('M325 603H1310M325 594V612M1310 594V612M817 446V611M817 192V257','fine')+
+    text(570,627,'PRESSURE')+text(1060,627,'TEMPERATURE')+
+    repeat(6,i=>cross(170+i*252,190)) );
+  mount('.control',1600,930,
+    group(0,0,rack,1,'far')+
+    path('M208 192V712M1458 192V712M30 413H1580','guide')+
+    line('M-40 428H549V284H762V353M807 580V606H1102V410H1650')+
+    vessel(807,335,1.18)+valve(400,428)+gauge(605,284,'FI')+
+    line('M1225 290V375')+group(1225,330,'<g transform="rotate(90)">'+valve(0,0)+'</g>',.54)+exchanger(1160,375,1)+pump(1020,606,1)+valve(1460,410)+
+    path('M880 454H952V249H1255V330','signal')+
+    group(952,249,circle(0,0,44,'plate')+path('M-43 0H43')+text(0,-9,'TIC')+text(0,24,'01'))+
+    gauge(1102,410,'TI')+flange(143,428)+flange(546,352,90));
+
+  mount('.equipment',1440,930,
+    path('M153 0V960M1280 10V970M50 85H1390M50 895H1390','guide')+
+    line('M-10 145H113V272M151 434V562H243V690H39V856H1410V690H1160V542H1290V451M1290 190V145H1460')+
+    vessel(151,257,.85)+group(151,512,'<g transform="rotate(90)">'+valve(0,0)+'</g>',.74)+pump(39,764,.89)+exchanger(65,664,.76,true)+
+    vessel(1290,190,.77,10)+exchanger(1190,657,.96,true)+gauge(1290,856,'PI')+
+    text(258,230,'REACTOR')+text(121,632,'HEAT EXCHANGE')+text(1166,492,'DISTILLATION')+
+    repeat(4,i=>cross(i%2?1388:52,i<2?85:895)));
+  q('.equipment svg').setAttribute('preserveAspectRatio','none');
+  mount('.train',740,340,
+    line('M0 99H92V113M118 235V254H286V188H542M581 40V17H695V60H742')+
+    vessel(118,98,.66)+pump(219,254,.84)+exchanger(309,160,.8)+
+    vessel(581,40,.67,9)+text(117,318,'MIXING')+text(390,318,'HEAT EXCHANGE')+text(587,318,'DISTILLATION'));
+  function turbine(x,y,s) {
+    const blade=path('M-3 0L-10 -82L0 -161L6 -68L3 0Z','blade');
+    return group(x,y,path('M-2 0L-9 274H9L2 0Z','shell')+
+      group(0,0,repeat(3,i=>'<g transform="rotate('+120*i+')">'+blade+'</g>'),1,'blades')+
+      circle(0,0,9,'highlight'),s);
+  }
+  const plant=repeat(22,i=>{
+    const h=90+(i*73)%164;
+    return group(i*83,785-h,rect(0,0,64,h,11,'plate')+
+      rect(5,-18,9,19,0,'plate')+repeat(4,j=>path('M0 '+(16+j*15)+'H64','fine')));
+  });
+  const gantry=repeat(18,i=>group(i*100,702,path('M0 0H101V30H0V0L50 30L100 0M5 30V96M11 30V96','bold')+rect(6,49,6,4,0,'highlight')));
+  const solar=repeat(6,i=>group(116+i*79,724,
+    path('M0 0H65L43 45H-22Z M-11 23H54M22 0L0 45M44 0L22 45M15 45V61','panel')));
+  mount('.plant',1800,980,
+    group(0,0,turbine(153,455,1.1)+turbine(442,509,.77)+turbine(608,570,.55)+turbine(1584,478,.94),1,'wind')+
+    group(0,0,plant,1,'distant')+
+    group(0,0,line('M-24 661H635V602H822V445H999V671H1182V390H1391V601H1824')+
+      vessel(635,474,.67)+vessel(822,430,.8,8)+vessel(998,528,.8)+vessel(1182,360,1.02,10)+
+      vessel(1391,467,.78,8)+exchanger(1480,566,1)+valve(401,661)+
+      gantry+solar+path('M0 783H1800M0 798H1800','bold'),1,'works'));
+
+  // The moving drawing is the actual About SVG. The model's C=O projects
+  // to (-1.18, -.30) once planar. Transfer that origin to (237,193) here.
+  const main=q('main'), thread=q('#thread'), home=q('#home'), canvas=q('#flow');
+  const sketch=q('.sketch'), ink=q('.sketch svg');
+  for(const arrow of ink.querySelectorAll('.attack')){
+    arrow.dataset.length=arrow.getTotalLength();
+    arrow.style.strokeDasharray=arrow.dataset.length;
+  }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const ease=x=>x*x*(3-2*x);
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const box=selector=>{
+    const b=q(selector).getBoundingClientRect();
+    return {x:b.left,y:b.top+scrollY,w:b.width,h:b.height};
+  };
+  let map,queued=false;
+  function register(){
+    const s=box('.sketch'), model=q('.sculpture');
+    const w=main.clientWidth, h=main.offsetHeight, narrow=w<=850;
+    const edge=box('.hero .frame').x;
+    const scale=Math.min(canvas.clientWidth/8.95,canvas.clientHeight/5.63)*(narrow?1.1:1.8);
+    const pin=home.offsetHeight-q('.hero').offsetHeight;
+    const targetX=s.x+s.w*237/560,targetY=s.y+s.w*193/560;
+    const startX=w/2-1.18*scale,startY=pin+edge+model.offsetTop+model.clientHeight/2-(model.clientHeight-canvas.clientHeight)*(narrow?1.1:1.8)/2-.3*scale;
+    const jobs=box('#experience'), lab=box('#mix'), block=box('#lab');
+    const process=box(narrow?'.train':'.equipment');
+    const margin=narrow?Math.max(6,w*.019):w*.014;
+    const left=margin,right=w-margin;
+    const inlet=process.y+process.h*(narrow?99/340:145/930);
+    const outlet=process.y+process.h*(narrow?60/340:145/930);
+    const heat=box('.balance');
+    const shaft=targetY+s.w*73/560;
+    const instrument=q('.instrument svg');
+    const factor=Math.min(instrument.clientWidth/1600,instrument.clientHeight/930)*(narrow?1:1.1);
+    // A fixed riser at each side meets the sliding, sticky pipe rack. The
+    // moving couplers live with the rack, including on backward navigation.
+    const a=jobs.y+edge+instrument.clientHeight/2-(narrow?q('.hero').offsetHeight*(innerHeight<=710?.02:.09):0);
+    const inletY=a+41*factor,exitY=a+18*factor;
+    const entryX=narrow?process.x:0, exitX=narrow?process.x+process.w:w;
+    const r=Math.min(26,margin*.8);
+    const bend=(x,y,dx,dy)=>'Q'+x+' '+y+' '+(x+dx)+' '+(y+dy);
+    const pipe=(d,from,to)=>'<g class="run" data-from="'+from+'" data-to="'+to+'">'+
+      path(d,'casing')+path(d,'core')+path(d,'through')+path(d,'pulse')+'</g>';
+    const tee=(x,y)=>group(x,y,circle(0,0,narrow?4:7,'plate')+circle(0,0,narrow?2:3,'highlight'));
+    const start=s.x+s.w*539/560;
+    const feed='M'+start+' '+shaft+'H'+(right-r)+bend(right,shaft,0,r)+'V'+(inletY-r)+bend(right,inletY,-r,0)+'h-'+(r+edge);
+    const rackOut='M'+(left+r+edge)+' '+exitY+'H'+(left+r)+bend(left,exitY,0,r)+'V'+(inlet-r)+bend(left,inlet,r,0)+'H'+entryX;
+    const labIn=lab.y+lab.h*.28, labOut=lab.y+lab.h*.79;
+    const product='M'+exitX+' '+outlet+'H'+(right-r)+bend(right,outlet,0,r)+'V'+(block.y-r)+bend(right,block.y,-r,0)+
+      'H'+(left+r)+bend(left,block.y,0,r)+'V'+(labIn-r)+bend(left,labIn,r,0)+'H'+lab.x;
+    const returnLine='M'+lab.x+' '+labOut+'H'+(left+r)+bend(left,labOut,0,r)+'V'+h;
+    const balance=heat.y+heat.h*.84;
+    mount('#thread',w,h,pipe(feed,shaft,inletY)+pipe(rackOut,exitY,inlet)+pipe(product,outlet,labIn)+pipe(returnLine,labOut,h)+
+      path('M'+(heat.x+heat.w*.92)+' '+balance+'H'+right,'signal')+tee(right,balance)+tee(start,shaft)+
+      tee(left,inlet)+tee(right,outlet)+tee(left,block.y)+tee(right,block.y)+tee(lab.x,labIn)+tee(lab.x,labOut));
+    // The same outlet terminates at the moving plant's supply manifold.
+    mount('.intake',w,q('#contact').offsetHeight,pipe('M0 0',0,0));
+    const tap=[...q('.intake').querySelectorAll('path')];
+    const field=q('.plant');
+    const closing=q('.closing'),links=q('.social');
+    field.style.setProperty('--clear-top',Math.max(0,closing.offsetHeight-field.offsetTop+4)+'px');
+    field.style.setProperty('--clear-bottom',(links.offsetTop-field.offsetTop)+'px');
+    const runs=[...thread.querySelectorAll('.run')].map(g=>{
+      const trace=g.querySelector('.pulse');
+      return {trace,length:trace.getTotalLength(),from:+g.dataset.from,to:+g.dataset.to};
+    });
+    map={pin,targetX,targetY,startX,startY,scale:scale*560/(s.w*105),runs,shaft,tap,left,w,edge,h};
+    render();
+  }
+  function render(){
+    queued=false;
+    if(!map)return;
+    const {pin,startX,startY,targetX,targetY,scale,runs,shaft}=map;
+    const y=scrollY,h=innerHeight;
+    const still=reduced.matches||document.documentElement.classList.contains('still')||h<=530;
+    const p=still||pin<1?1:clamp(y/pin);
+    const convert=still?0:ease(clamp((p-.61)/.32));
+    const t=still?1:clamp((y-pin)/Math.max(1,home.offsetHeight-pin));
+    const travel=ease(clamp(t/.89));
+    // Keep the carbonyl moving with its atoms until they become the drawing.
+    const factor=(1+(innerWidth<=850?.1:.8)*p)/(innerWidth<=850?1.1:1.8);
+    const x=mix(innerWidth/2+(startX-innerWidth/2)*factor,targetX,ease(clamp(t/.63)));
+    const cy=mix(startY+Math.min(0,y-pin),targetY,travel);
+    ink.style.transform=still||t>=.89?'none':'translate('+(x-targetX)+'px,'+(cy-targetY)+'px) scale('+mix(scale*factor,1,travel)+')';
+    ink.style.opacity=still?1:convert;
+    canvas.style.opacity=1-convert;
+    q('.atom-key').style.opacity=still?1:1-clamp(p*4);
+    q('.hero-draft .formula').parentNode.style.opacity=1-convert;
+    // The colour boundary follows the paper, including while a single bond
+    // straddles both surfaces. No frame of pale ink on pale paper.
+    const split=clamp(.4825+(home.offsetHeight-map.edge-cy)/(sketch.offsetHeight*mix(scale*factor,1,travel)));
+    ink.querySelectorAll('#seam stop').forEach(stop=>stop.setAttribute('offset',split));
+    ink.classList.toggle('crossing',!still&&t<.89);
+    ink.style.setProperty('--attack',still?1:clamp((t-.56)*3));
+    ink.style.setProperty('--detail',still?1:clamp((t-.29)*2));
+    const progress=still?1:clamp((t-.56)/.39);
+    ink.querySelectorAll('.attack').forEach(arrow=>{
+      arrow.style.strokeDashoffset=(1-progress)*Number(arrow.dataset.length);
+      arrow.style.markerEnd=progress>.98?'url(#arrow)':'none';
+    });
+    thread.style.setProperty('--connection',still?1:clamp((t-.78)*7));
+    if(y+h>map.h-20||!map.tap[0].dataset.ready){
+      const matrix=q('.plant svg').getScreenCTM();
+      if(matrix){
+        const end=matrix.f+661*matrix.d+y-map.h;
+        const dock=Math.max(map.left+10,matrix.e+matrix.a*80);
+        const d='M'+map.left+' 0V'+(end-9)+'q0 9 9 9H'+dock;
+        map.tap.forEach(el=>el.setAttribute('d',d));
+        map.tap[0].dataset.ready='true';
+      }
+    }
+    const focus=y+.48*h;
+    for(const {trace,length,from,to} of runs){
+      const amount=clamp((focus-from)/(to-from));
+      trace.style.strokeDasharray=still?'none':length*.035+' '+length;
+      trace.style.strokeDashoffset=still?0:-amount*length;
+      trace.style.opacity=still?0:1;
+    }
+  }
+  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(render)}};
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('blueprintstate',schedule);
+  reduced.addEventListener('change',schedule);
+  const layout=new ResizeObserver(register);
+  for(const node of [main,sketch,canvas,q('#lab'),q('.equipment'),q('.train')])layout.observe(node);
+  register();
+  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+    target.classList.toggle('in-view',isIntersecting);
+  }));
+  document.querySelectorAll('.draft').forEach(svg=>observer.observe(svg));
+})();

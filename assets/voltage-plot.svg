@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="626" viewBox="0 0 720 626" role="img" aria-labelledby="title desc">
+<title id="title">Zn–Cu cell · Corrected voltage plot</title>
+<desc id="desc">Report tables 6 and 7. Mean voltage with the reported vertical uncertainties. Concentrations in mol/L, means in volts. 0.10, 1.01 ± 0.01. 0.20, 1.01 ± 0.02. 0.30, 1.02 ± 0.01. 0.40, 1.03 ± 0.01. 0.50, 1.04 ± 0.01. Horizontal uncertainty omitted.</desc>
+<rect width="720" height="626" fill="white"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" fill="#102e4d" font-size="25">
+<text x="32" y="49" font-size="32" font-weight="500">Mean voltage (V)</text>
+<text x="684" y="48" text-anchor="end" fill="#22625d" font-size="23">Corrected plot</text>
+<g text-anchor="end" font-size="24">
+<path stroke="#cfdae3" d="M85 430H674"/><text x="74" y="438">0.99</text>
+<path stroke="#cfdae3" d="M85 382H674"/><text x="74" y="390">1.00</text>
+<path stroke="#cfdae3" d="M85 334H674"/><text x="74" y="342">1.01</text>
+<path stroke="#cfdae3" d="M85 286H674"/><text x="74" y="294">1.02</text>
+<path stroke="#cfdae3" d="M85 238H674"/><text x="74" y="246">1.03</text>
+<path stroke="#cfdae3" d="M85 190H674"/><text x="74" y="198">1.04</text>
+<path stroke="#cfdae3" d="M85 142H674"/><text x="74" y="150">1.05</text>
+<path stroke="#cfdae3" d="M85 94H674"/><text x="74" y="102">1.06</text>
+</g><g text-anchor="middle">
+<path stroke="#91acc2" d="M104.0 430v8"/><text x="104.0" y="467">−1.0</text>
+<path stroke="#91acc2" d="M241.6 430v8"/><text x="241.6" y="467">−0.8</text>
+<path stroke="#91acc2" d="M379.2 430v8"/><text x="379.2" y="467">−0.6</text>
+<path stroke="#91acc2" d="M516.8 430v8"/><text x="516.8" y="467">−0.4</text>
+<path stroke="#91acc2" d="M654.4 430v8"/><text x="654.4" y="467">−0.2</text>
+<text x="370" y="510" font-size="27">log₁₀(c / (1 mol/L))</text></g>
+<path fill="none" stroke="#1753a3" stroke-width="4" d="M104.000 360.456 L584.912 219.150"/>
+<g transform="translate(104.000 334)">
+<title>0.10 mol/L · 1.01 ± 0.01 V</title>
+<path stroke="#11675d" stroke-width="4" fill="none" d="M-11 -48h22 M0 -48V48 M-11 48h22"/>
+<circle r="9" fill="#11675d" stroke="white" stroke-width="2"/></g>
+<g transform="translate(311.088 334)">
+<title>0.20 mol/L · 1.01 ± 0.02 V</title>
+<path stroke="#11675d" stroke-width="4" fill="none" d="M-11 -96h22 M0 -96V96 M-11 96h22"/>
+<circle r="9" fill="#11675d" stroke="white" stroke-width="2"/></g>
+<g transform="translate(432.176 286)">
+<title>0.30 mol/L · 1.02 ± 0.01 V</title>
+<path stroke="#11675d" stroke-width="4" fill="none" d="M-11 -48h22 M0 -48V48 M-11 48h22"/>
+<circle r="9" fill="#11675d" stroke="white" stroke-width="2"/></g>
+<g transform="translate(518.176 238)">
+<title>0.40 mol/L · 1.03 ± 0.01 V</title>
+<path stroke="#11675d" stroke-width="4" fill="none" d="M-11 -48h22 M0 -48V48 M-11 48h22"/>
+<circle r="9" fill="#11675d" stroke="white" stroke-width="2"/></g>
+<g transform="translate(584.912 190)">
+<title>0.50 mol/L · 1.04 ± 0.01 V</title>
+<path stroke="#11675d" stroke-width="4" fill="none" d="M-11 -48h22 M0 -48V48 M-11 48h22"/>
+<circle r="9" fill="#11675d" stroke="white" stroke-width="2"/></g>
+<g font-size="23">
+<circle cx="50" cy="553" r="7" fill="#11675d"/>
+<text x="72" y="561">Mean ± reported uncertainty</text>
+<path stroke="#1753a3" stroke-width="4" d="M394 553h34"/>
+<text x="442" y="561">Linear fit · R² = 0.7947</text>
+<text x="38" y="601" fill="#39536c">Cu²⁺ concentration c · Horizontal errors omitted</text>
+</g></g></svg>

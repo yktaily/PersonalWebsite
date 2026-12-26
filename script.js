@@ -32,54 +32,165 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && wasOpen()) { setMenu(false); menu.focus(); }
   });
-  const entries = all('.jobs article');
-  const jobs = all('.role-links a');
-  const nav = all('#navigation a');
-  const chapters = all('.chapters article');
-  const mark = (links, edge) => {
-    let active;
-    for (const a of links) {
-      const box = one(a.hash).getBoundingClientRect();
-      if (box.top <= edge && box.bottom > edge) active = a;
+  const entries=all('.jobs article');
+  const scenes=all('.scene');
+  const backdrop=one('.landscape');
+  const roleText=all('.job-view');
+  const projectArt=all('.equipment,.train');
+  const portLocations=all('#lab,#contact,#experience');
+  const hero=one('#home'), kit=one('#toolkit'), why=one('.why');
+  const sections=all('main>section,footer');
+  const surfaces=all('.blue,.dark');
+  const nav=all('#navigation a[href^="#"]');
+  const steps=sections.map(()=>one('.progress').appendChild(document.createElement('i')));
+  const clamp=n=>Math.max(0,Math.min(n,1));
+  const contact=one('#contact'), notes=one('.about'), drawing=one('.hero-draft');
+  const header=one('header');
+  let previous=0;
+  let queued=false;
+  function update(){
+    queued=false;
+    const height=innerHeight;
+    const boxes=sections.map(section=>section.getBoundingClientRect());
+    const roles=entries.map(entry=>entry.getBoundingClientRect());
+    const edge=header.offsetTop+header.offsetHeight/2;
+    const overDrawing=projectArt.some(el=>{
+      const r=el.getBoundingClientRect();
+      return r.width && r.top<=edge+32 && r.bottom>=edge-32;
+    });
+    // The logo also crosses horizontal tees when the tank or plant moves.
+    // Give it an opaque backing before any of these runs enter its bounds.
+    const overPipe=portLocations.some(el=>{
+      const {top,bottom}=el.getBoundingClientRect();
+      return top<=edge+60 && bottom>=edge-60;
+    });
+    header.classList.toggle('on-plan',overDrawing||overPipe);
+    const dark=surfaces.some(el=>{
+      const {top,bottom}=el.getBoundingClientRect();
+      return top<=edge && bottom>edge;
+    });
+    one('header').classList.toggle('light',!dark);
+    const active=sections[boxes.findIndex(box=>box.top<=height*.35&&box.bottom>height*.35)];
+    steps.forEach((step,i)=>step.classList.toggle('on',sections[i]===active));
+    for(const link of nav){
+      if(link.hash==='#'+active?.id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
     }
-    for (const a of links) {
-      if (active === a) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
+    const progress=height<=530?0:clamp(scrollY/Math.max(1,hero.offsetHeight-height));
+    const staticArt=reduced.matches||document.documentElement.classList.contains('still');
+    hero.style.setProperty('--p',staticArt?0:progress);
+    why.style.setProperty('--rise',reduced.matches?0:clamp(why.getBoundingClientRect().top/height));
+    const still=staticArt;
+    const about=notes.getBoundingClientRect();
+    header.classList.toggle('transit',!still&&scrollY>previous&&scrollY>100&&scrollY<hero.offsetHeight-height);
+    previous=scrollY;
+    notes.style.setProperty('--written',still?1:clamp((height-about.top)/(.65*height)));
+    contact.style.setProperty('--pull',still?0:clamp((contact.getBoundingClientRect().bottom-height)/(.63*height)));
+    backdrop.style.setProperty('--shift',still?0:Math.max(-1,Math.min(1,roles[0].top/height*.65)));
+    drawing.style.opacity=still?1:1-.8*progress;
+    const fan=clamp(1-kit.getBoundingClientRect().top/(height*.77));
+    kit.style.setProperty('--fan',reduced.matches?1:fan);
+    // On narrow displays the captions move over the artwork. Darken the
+    // background before they arrive, keeping the opening illustration bright.
+    // Reserve the live text rectangles even while a role is entering/leaving,
+    // including when a keyboard user expands a notebook.
+    const frame=backdrop.getBoundingClientRect();
+    if(frame.top<height && frame.bottom>0){
+      const origin=backdrop.firstElementChild.getBoundingClientRect().top;
+      const windows=roleText.map(node=>node.getBoundingClientRect()).filter(r=>r.bottom>origin-50&&r.top<origin+height+50);
+      const mask=windows.map(r=>{
+        const top=Math.round(r.top-origin),bottom=Math.round(r.bottom-origin);
+        return 'linear-gradient(#000 '+(top-40)+'px,transparent '+(top-5)+'px,transparent '+(bottom+5)+'px,#000 '+(bottom+40)+'px)';
+      });
+      backdrop.style.setProperty('--copy-mask',mask.join(',')||'none');
     }
-  };
-  let queued = false;
-  function update() {
-    queued = false;
-    const height = innerHeight;
-    const centre = (height + one('header').offsetHeight) / 2;
-    const positions = [...entries,...chapters].map(el=>el.getBoundingClientRect());
-    mark(nav, height*.36);
-    mark(jobs, centre);
-    const active=jobs.find(a=>a.hasAttribute('aria-current'));
-    const section=one('#experience');
-    const scene=active?.hash.slice(1) || (positions[0].top>centre?'aj':'council');
-    if(section.dataset.scene!==scene) section.dataset.scene=scene;
-    positions.forEach(({top,height:boxHeight},i) => {
-      const el = entries[i] || chapters[i-entries.length];
-      const p = Math.min(1,Math.max(0,(centre-top)/boxHeight));
-      el.style.setProperty('--p',reduced.matches ? .5 : p);
+    const shade=clamp((.70-roles[0].top/height)/.35);
+    backdrop.style.setProperty('--shade',reduced.matches ? 1 : shade);
+    scenes.forEach((scene,i)=>{
+      if(!i)return;
+      const p=roles[i].top/height;
+      scene.style.opacity=reduced.matches?Number(p<.5):clamp((.76-p)/.58);
     });
   }
-  const schedule = () => { if (!queued) {queued=true;requestAnimationFrame(update);} };
+  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
+  window.addEventListener('blueprintstate',schedule);
   reduced.addEventListener('change',schedule);
-  schedule();
-  all('.archive').forEach(d => d.ontoggle = () => {
-    if (!d.open) d.querySelector('video')?.pause();
+  update();
+  all('.archive').forEach(d=>d.ontoggle=()=>{
+    if(!d.open)d.querySelector('video')?.pause();
     schedule();
   });
-  all('.tools summary').forEach((s,i) => {
-    s.dataset.symbol = ['>_','[ ]','ƒx','◩','±','▶'][i];
-    s.style.setProperty('--tilt',(i-2.5)*4);
-    s.style.setProperty('--y',Math.pow(i-2.5,2)*6);
-    s.onclick = e => { if (s.parentElement.open && innerWidth>850) e.preventDefault(); };
+  all('.tools summary').forEach((s,i)=>{
+    s.dataset.category=['Programming','Arrays','Formulation','CAD','Version control','Games'][i];
+    s.style.setProperty('--slot',i-2.5);
+    s.style.setProperty('--y',(i-2.5)**2*.044);
+    s.onclick=e=>{if(s.parentElement.open)e.preventDefault();};
   });
+  // Move through a circular arrangement of links. Dragging leaves vertical
+  // touch scrolling to the browser, and arrow keys move focus to each destination.
+  const atlas=one('.atlas'), tiles=all('.atlas a'), counter=one('.stepper span');
+  let index=0, drag, moved=false;
+  function arrange(offset=0){
+    const count=tiles.length, narrow=innerWidth<=850;
+    const step=innerWidth*(narrow?.585:.445);
+    const gap=atlas.clientHeight*.37;
+    tiles.forEach((tile,i)=>{
+      const delta=(i-index+count*1.5)%count-count/2;
+      const k=delta+offset;
+      const y=-gap*Math.sin(Math.PI*k*.62);
+      const horizontal=step*(k>.99?1+(k-1)*.04:k<-.99?-1+(k+1)*.04:k);
+      const turn=Math.max(-42,Math.min(42,k*33));
+      tile.style.transform='translate(-50%,-50%) translate3d('+horizontal+'px,'+y+'px,'+(-Math.abs(k)*95)+'px) rotateY('+turn+'deg) rotateX('+turn/3+'deg)';
+      tile.style.visibility=Math.abs(k)>2.4?'hidden':'visible';
+    });
+  }
+  function select(i){
+    index=(i+tiles.length)%tiles.length;
+    counter.textContent=(index+1)+' / '+tiles.length+' · '+tiles[index].firstChild.nextSibling.textContent;
+    tiles.forEach((tile,j)=>tile.tabIndex=index===j?0:-1);
+    arrange();
+  }
+  atlas.classList.add('ready');
+  select(0);
+  counter.textContent='Drag to explore';
+  all('.stepper button').forEach((btn,i)=>btn.onclick=()=>select(index+(i?1:-1)));
+  window.addEventListener('resize',()=>arrange());
+  atlas.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1));tiles[index].focus({preventScroll:true});
+  });
+  atlas.addEventListener('dragstart',e=>e.preventDefault());
+  atlas.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    moved=false;drag=e.clientX;
+  };
+  atlas.onpointermove=e=>{
+    if(drag===undefined)return;
+    const x=e.clientX-drag;
+    if(Math.abs(x)<7&&!moved)return;
+    atlas.setPointerCapture(e.pointerId);
+    moved=true;
+    atlas.classList.add('dragging');
+    arrange(Math.max(-1,Math.min(1,x/(innerWidth*.47))));
+  };
+  function drop(e){
+    if(drag===undefined)return;
+    atlas.classList.remove('dragging');
+    const dx=e.clientX-drag;
+    if(moved)select(index-(Math.abs(dx)>34?Math.sign(dx):0));
+    drag=undefined;
+  }
+  window.addEventListener('pointerup',drop);
+  atlas.onpointercancel=drop;
+  atlas.addEventListener('click',e=>{
+    const tile=e.target.closest('a');
+    if(tile && (moved&&e.detail || tile!==tiles[index])){
+      e.preventDefault();e.stopPropagation();
+      if(!moved || !e.detail)select(tiles.indexOf(tile));
+    }
+  },true);
   const reader = one('#reader');
   if (!reader.showModal) return;
   const body = one('.reader-body'), next=one('#next'), prev=one('#prev');
@@ -99,6 +210,16 @@
   };
   prev.onclick=()=>move(-1);
   next.onclick=()=>move(1);
+  let lastTurn=0;
+  body.addEventListener('wheel',e=>{
+    if(innerWidth<=850||e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    const panel=e.target.closest('article');
+    if(panel && (e.deltaY>0 ? panel.scrollTop+panel.clientHeight<panel.scrollHeight-1 : panel.scrollTop>0))return;
+    e.preventDefault();
+    if(Math.abs(e.deltaY)>3 && (!lastTurn || performance.now()-lastTurn>470)){
+      move(Math.sign(e.deltaY));lastTurn=performance.now();
+    }
+  },{passive:false});
   reader.onkeydown=e=>{
     if (['ArrowRight','ArrowLeft'].includes(e.key) && innerWidth>850) {
       e.preventDefault();move(e.key==='ArrowRight'?1:-1);
@@ -122,11 +243,11 @@
     paper.classList.toggle('shop',shop);
     preview.src=link.href;
     preview.alt=shop ? link.querySelector('img').alt :
-      'Four oil shares for a 500 gram batch. The lower rows show the calculated quantities.';
+      'Four oil shares for 500 g of oils. The cost columns contain unit and lookup errors.';
     preview.width=shop?591:3074;
     preview.height=shop?439:722;
     preview.loading='eager';
-    one('#image-credit').textContent=shop?'Upgrade shop · CHE 120 team presentation':'Worksheet · CHE 180 team';
+    one('#image-credit').textContent=shop?'Upgrade shop · CHE 120 team presentation':'CHE 180 team · Original worksheet. Cost columns contain errors.';
     zoomTo(false);
     viewer.showModal();
   }
@@ -153,7 +274,7 @@
     displayImage(link);
   });
   const studies = all('.studies details');
-  const toolLinks = all('.tools a');
+  const shortcuts = all('.tools a,.atlas a,.interests a');
   const current = () => studies.find(d=>location.hash === '#case/'+d.id);
   const back = one('#back');
 
@@ -212,12 +333,14 @@
     reader.dataset.case=d.id;
     const origin = history.state?.origin;
     if(origin)history.scrollRestoration='manual';
-    const toolkit = origin==='toolkit' && toolLinks.find(a=>a.dataset.study===d.id && a.closest('details').open);
-    trigger=toolkit || d.querySelector('summary');
+    const source=shortcuts[history.state?.shortcut] || shortcuts.find(a=>a.closest('section').id===origin && a.dataset.study===d.id);
+    if(source?.closest('details'))source.closest('details').open=true;
+    if(source?.closest('.atlas'))select(tiles.indexOf(source));
+    trigger=source || d.querySelector('summary');
     if (!history.state?.portfolioReader) {
       d.scrollIntoView({block:'center',behavior:'instant'});
     }
-    back.textContent=toolkit?'← Back to toolkit':'← Back to projects';
+    back.textContent='← Back to '+(source ? origin==='journey'?'about':origin : 'projects');
     one('#case-name').textContent=d.querySelector('summary span').textContent;
     track=d.querySelector('.spread').cloneNode(true);
     track.tabIndex=0;
@@ -229,7 +352,7 @@
     track.onscroll=paginate;
     body.replaceChildren(track);
     if (!reader.open) reader.showModal();
-    reader.scrollTop=0;
+    reader.scrollTop=body.scrollTop=0;
     back.focus({preventScroll:true});
     paginate();
     if(media && imageLink){
@@ -237,11 +360,11 @@
       displayImage(imageLink);
     }
   }
-  function visit(d,origin){
+  function visit(d,origin,opener){
     restoreMode=history.scrollRestoration;
     history.scrollRestoration='manual';
     history.replaceState({portfolioReturn:{origin,y:scrollY,width:innerWidth}},'','#'+origin);
-    history.pushState({portfolioReader:true,origin},'','#case/'+d.id);
+    history.pushState({portfolioReader:true,origin,shortcut:shortcuts.indexOf(opener)},'','#case/'+d.id);
     syncReader();
   }
   reader.oncancel=e=>{e.preventDefault();returnFromCase();};
@@ -253,27 +376,24 @@
     summary.setAttribute('aria-haspopup','dialog');
     const label=summary.querySelector('span');
     const img=d.querySelector('img');
-    const words=label.textContent.split(' ');
-    const thumb=img ? img.cloneNode() : document.createElement('span');
+    const title=label.textContent, split=Math.ceil(title.split(' ')[0].length/2);
+    summary.setAttribute('aria-label',title);
+    const thumb=img.cloneNode();
     thumb.className='thumb';
     thumb.alt='';
-    if (!img) thumb.classList.add('pixels');
-    label.replaceChildren(words.shift(),thumb,' '+words.join(' '));
+    label.replaceChildren(title.slice(0,split),thumb,title.slice(split));
     summary.onclick=e=>{e.preventDefault();visit(d,'projects');};
-    toolLinks.filter(a=>a.hash==='#'+d.id).forEach(a=>{
+    shortcuts.filter(a=>a.hash==='#'+d.id).forEach(a=>{
       a.href='#case/'+d.id;
       a.dataset.study=d.id;
       a.onclick=e=>{
         if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
-        e.preventDefault();visit(d,'toolkit');
+        e.preventDefault();visit(d,a.closest('section').id,a);
       };
     });
   });
   if(current()){
     restoreMode='auto';
-    const origin=history.state?.origin;
-    const link=origin==='toolkit' && toolLinks.find(a=>a.dataset.study===current().id);
-    if(link) link.closest('details').open=true;
     syncReader();
   } else if(location.hash) {
     window.addEventListener('pageshow',()=>{ if(!reader.open)syncReader(); },{once:true});
