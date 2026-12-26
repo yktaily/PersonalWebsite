@@ -11,16 +11,19 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/yk.svg" type="image/svg+xml">
   <!-- Runtime start -->
-  <link rel="stylesheet" href="assets/runtime/styles.29a2817ed6187461e51e.css" integrity="sha256-KaKBftYYdGHlHgP9w8XVGrjejWNpzMKgswBA9OHTpJc=">
-  <script src="assets/runtime/script.bce21e2fc59da8d85da6.js" integrity="sha256-vOIeL8WdqNhdpqTGr6IMExFKKVjXOrd3Sznd8n7Dzbk=" defer></script>
+  <link rel="stylesheet" href="assets/runtime/styles.c55f3253d6db4d8a3ef1.css" integrity="sha256-xV8yU9bbTYo+8bX0EBocbtC7N81dqCwfAY7mxg34rks=">
+  <link rel="stylesheet" href="assets/runtime/soap-lab.2c4eb15d50eda5d2561b.css" integrity="sha256-LE6xXVDtpdJWGx+ScLX0wMQSGGLmCkWx0ImElhFLOho=">
+  <link rel="stylesheet" href="assets/runtime/soap-studio.2e9d49cb1e661115a0f4.css" integrity="sha256-Lp1Jyx5mERWg9EiNJFw/mi82i3ANk3Y9ReMse9ADFNw=">
+  <script src="assets/runtime/script.07332c13fbaebe06dd70.js" integrity="sha256-BzMsE/uuvgbdcMkgdQ2fqMWEUo1txGOgTEfkRJR3YTU=" defer></script>
   <script src="assets/runtime/stream.c3587b695fd6a08e6209.js" integrity="sha256-w1h7aV/WoI5iCbColDqIsw/ykUz/gT/ahV/x5PWsq4U=" defer></script>
   <script src="assets/runtime/flow.d00744014eb9f057f501.js" integrity="sha256-0AdEAU658Ff1AUxQdIbsM1I4kBgVidWVHFYwfJ6aKyw=" defer></script>
-  <script src="assets/runtime/scenery.9222438fca58d8410a79.js" integrity="sha256-kiJDj8pY2EEKeeYIqV7n4jRwHIJaoThBQpZDaZbBy0g=" defer></script>
-  <script src="assets/runtime/mix.81fc1dde20f226f81974.js" integrity="sha256-gfwd3iDyJvgZdLKoZU6SpHr3Di2do+OK53SjldrRS2I=" defer></script>
+  <script src="assets/runtime/scenery.8ee2cd743be171285bd7.js" integrity="sha256-juLNdDvhcShb15xNqaJgNdrkwYGBiycSw2qny44MiAQ=" defer></script>
+  <script src="assets/runtime/soap-lab.a3c7c17ddd229148e6e1.js" integrity="sha256-o8fBfd0ikUjm4W6s0bQAx6yoIezaZ+Vr7jsvswSPlrc=" defer></script>
+  <script src="assets/runtime/soap-studio.272f89583f2c2a443201.js" integrity="sha256-Jy+JWD8sKkQyAbGnK/QgrYQWsDC5kDnvyvprXrI6sYI=" defer></script>
   <!-- Runtime end -->
   <noscript><style>
     header{position:relative;color:var(--ink)}header:not(.light) #navigation{background:none;text-shadow:none}.bar,#navigation{display:flex;flex-wrap:wrap;height:auto;justify-content:center}
-    #navigation a{display:block!important}.brand,.actions,.controls,#mix,.stepper,#flow,.reaction{display:none}
+    #navigation a{display:block!important}.brand,.actions,.controls,#mix,.stepper,#flow{display:none}
     .vessel{padding:24px}#home,#toolkit{height:auto;min-height:auto}
     .tools{padding-top:0}.tools summary{position:static;display:block;transform:none;translate:none!important;width:100%;aspect-ratio:auto;padding:14px;writing-mode:horizontal-tb;font-size:20px}
     .tools summary:after,.landscape{display:none}.kit{position:static}.roles{margin:0!important}
@@ -71,20 +74,29 @@
     </div>
   </section>
   <section id="journey" aria-label="About me">
-    <div class="why">
-      <div>
-        <h2>Why chemical<br> engineering?</h2>
-        <p>What I love most about chemistry is the hands-on side of it. I enjoy working with different materials and seeing how small changes affect the final product. What drew me to chemical engineering was wanting to understand how those same ideas work on a much larger scale, from controlling reactions to designing more efficient processes.</p>
+    <div class="mechanism-track">
+      <div class="why">
+        <div>
+          <h2>Why chemical<br> engineering?</h2>
+          <p>What I love most about chemistry is the hands-on side of it. I enjoy working with different materials and seeing how small changes affect the final product. What drew me to chemical engineering was wanting to understand how those same ideas work on a much larger scale, from controlling reactions to designing more efficient processes.</p>
+        </div>
+        <figure class="reaction">
+          <div class="sketch" aria-hidden="true"></div>
+          <div class="reaction-summary">Hydroxide adds to the ester’s carbonyl carbon. The tetrahedral intermediate collapses, releasing an alkoxide that takes a proton from the carboxylic acid.</div>
+          <div class="reaction-steps" role="group" aria-label="Base-promoted ester hydrolysis" hidden>
+            <button type="button">Attack</button>
+            <button type="button">Collapse</button>
+            <button type="button">Transfer</button>
+            <button type="button">Products</button>
+          </div>
+          <figcaption aria-live="polite" aria-atomic="true">Hydroxide converts an ester into a carboxylate and an alcohol.</figcaption>
+        </figure>
       </div>
-      <figure class="reaction">
-        <div class="sketch" aria-hidden="true"></div>
-        <figcaption>Hydroxide attacks the carbonyl carbon of a generic ester. R and R′ stand for groups that vary.<span class="sr-only"> An electron pair on OH⁻ forms a bond to carbon as the carbonyl π electrons move to oxygen. Only the first step is shown.</span></figcaption>
-      </figure>
     </div>
     <div class="dark about">
       <div class="interests">
         <h3>One batch.<br> Then what?</h3>
-        <p>At Waterloo, I helped my team make scented soap. I built an Excel calculator so we could compare raw materials, work out how much sodium hydroxide each oil blend needed and check ingredient costs.</p>
+        <p>In CHE 180, my team made scented soap by reacting the triglycerides in our oils with NaOH. Hydrolyzing all three ester groups yields glycerol and fatty acid salts, the soap itself. I built an Excel calculator so we could compare raw materials, work out how much sodium hydroxide each oil blend needed and check ingredient costs.</p>
         <a href="#soap">See the soap project ↗</a>
       </div>
       <div class="scale-note">
@@ -209,7 +221,7 @@
         <div class="spread">
           <article><a class="product" href="assets/images/vanilla-snowfall.jpg"><img loading="lazy" src="assets/images/vanilla-snowfall.jpg" alt="Vanilla Snowfall snowflake bar and packaging, photographed by the CHE 180 team" width="1080" height="1440"><span>Vanilla Snowfall · CHE 180 team photo</span></a>
             <h3>Soap formulation</h3><p class="tags"><span>CHE 180</span><span>Team project</span><span>Sep – Dec 2026</span></p>
-            <p>Our team proposed a cold-process soap scented with vintage oak and smoked vanilla. I built the oil-blend calculator, helped make the bars and designed a logo stamp in SolidWorks.</p>
+            <p>Our team proposed a cold-process soap scented with vintage oak and smoked vanilla. I built the oil-blend calculator, helped make the bars and designed a logo stamp in SolidWorks. <a class="open-lab" href="#lab">Explore the formulation calculator ↗</a></p>
           </article>
           <article><a class="product" href="assets/images/soap-pair.jpg"><img loading="lazy" src="assets/images/soap-pair.jpg" alt="Two finished snowflake bars, CHE 180 group photo submission" width="975" height="1300"><span>Finished bars · CHE 180 team photo</span></a><h3>From oils to a bar</h3>
             <p>Our oils contain triglycerides, each with three ester groups. In saponification, they react with sodium hydroxide to form glycerol and fatty acid salts (soap). We followed the sodium hydroxide safety data sheet during production.</p>
@@ -218,7 +230,7 @@
           <article><figure class="chart"><img loading="lazy" src="assets/oil-blend.svg" width="760" height="560" alt="500 g of oils. Flax 44.56%, coconut 24.62%, rice bran 19.91% and castor 10.92%, rounded."></figure>
             <h3>What changes with the blend?</h3>
             <p>I held the oil mass at 500 g to compare blends. The four shares add up to 100.01% because each is rounded separately.</p>
-            <p>Before using the worksheet to cost a batch, I’d match each price to the right oil and convert volume prices to a cost per gram. Packaging, labour and energy would also count.</p>
+            <p>Before using the worksheet to cost a batch, I’d match each price to the right oil and convert volume prices to a cost per gram. Packaging, labour and energy would also count. <a class="open-lab" href="#lab">Open the formulation calculator ↗</a></p>
           </article>
         </div>
       </details>
@@ -256,7 +268,7 @@
               <small>CHE 180 · Rounded shares total 100.01%</small>
             </figure><h3>One blend, two checks</h3>
             <p>Each oil accounts for a share of the total. I converted those shares to masses and applied each oil’s sodium hydroxide factor. The worksheet then reduces the calculated amount by 5%.</p>
-            <p>These are design calculations. The original cost columns use prices per 100 mL with masses in grams, and two oils have mismatched prices.</p>
+            <p>These are design calculations. The original cost columns use prices per 100 mL with masses in grams, and two oils have mismatched prices. <a class="open-lab" href="#lab">Open the formulation calculator ↗</a></p>
           </article>
         </div>
       </details>
@@ -342,7 +354,7 @@
   <section id="playground" aria-label="Playground">
     <h2>Playground</h2>
     <div class="atlas" aria-label="Project explorer">
-      <a href="#lab"><canvas id="mix-preview" hidden width="690" height="500" aria-hidden="true"></canvas>Mixing lab<small>Illustrative simulation</small></a>
+      <a href="#make"><canvas id="bar-preview" width="560" height="406" aria-hidden="true"></canvas>Make Your Own Soap<small>CHE 180 · Interactive experience</small></a>
       <a href="#soap"><img loading="lazy" src="assets/images/vanilla-snowfall.jpg" alt="">Vanilla Snowfall<small>CHE 180 · Team photograph</small></a>
       <a href="#stamp"><img loading="lazy" src="assets/images/stamp-drawing.png" alt="">Logo stamp<small>SolidWorks drawing</small></a>
       <a href="#snake"><img loading="lazy" src="assets/images/snake-game.png" alt="">Snake Survivors<small>CHE 120 · Team gameplay</small></a>
@@ -357,26 +369,121 @@
       <button type="button" aria-label="Next item">→</button>
     </div>
   </section>
-  <section id="lab" class="dark">
+  <section id="make" aria-labelledby="make-title">
+    <div class="soap-stage">
+      <div class="soap-top">
+        <a href="#playground">← Playground</a>
+        <span>CHE 180 · Interactive experience</span>
+        <button id="soap-restart" type="button" hidden>Start again</button>
+      </div>
+      <div class="soap-heading">
+        <p id="soap-kicker">Make Your Own Soap</p>
+        <h2 id="make-title" tabindex="-1">Choose a scent</h2>
+        <p id="soap-hint">A creative interpretation of our team’s soap project.</p>
+      </div>
+      <div class="soap-display">
+        <div class="soap-options" id="fragrances" hidden></div>
+        <div class="soap-options" id="moulds" hidden></div>
+        <figure id="snowfall-photo" hidden><img loading="lazy" src="assets/images/vanilla-snowfall.jpg" alt="The team’s cream snowflake bar beside its smoked vanilla and vintage oak packaging"><figcaption>CHE 180 · Team photograph</figcaption></figure>
+        <canvas id="workbench" width="800" height="620" hidden></canvas>
+        <p id="soap-unavailable">Enable JavaScript to design your bar or <a href="#soap">see the team project</a>.</p>
+      </div>
+      <div class="soap-actions">
+        <div id="pigments" role="group" aria-label="Soap colour" hidden></div>
+        <button id="soap-next" type="button" hidden></button>
+        <button id="snowfall" type="button" hidden>Recreate Vanilla Snowfall <span aria-hidden="true">↗</span></button>
+        <a id="soap-original" href="assets/images/vanilla-snowfall.jpg" hidden>View the team photo ↗</a>
+        <span class="sr-only" role="status" id="soap-live"></span>
+      </div>
+      <div class="soap-foot">
+        <button id="soap-prev" type="button" hidden>← Back</button>
+        <span id="soap-caption">Later portfolio extension · Not coursework or a manufacturing recipe</span>
+        <button id="soap-pause" type="button" hidden>Pause</button>
+      </div>
+    </div>
+  </section>
+  <section id="lab" class="dark" aria-labelledby="lab-title">
     <div class="wrap">
-      <p>Illustrative simulation</p>
-      <h2>Mixing lab</h2>
-      <div class="lab">
-        <div class="vessel">
-          <canvas id="mix" tabindex="0" role="img" aria-label="Illustrative mixing field. Select a point or use arrow keys to position the injector and Space to add dye." aria-describedby="instructions" width="820" height="540"></canvas>
-          <noscript>Dye spreads from areas of high concentration. Stirring stretches it into thin bands, which helps it mix. Enable JavaScript to experiment.</noscript>
+      <div class="lab-heading">
+        <div><p class="lab-tag">CHE 180 · Interactive formulation calculator</p>
+          <h2 id="lab-title">Soap Formulation Lab</h2></div>
+        <p>I built an Excel calculator for our Waterloo soap project. This interactive version extends it for my portfolio and wasn’t part of our course submission.</p>
+      </div>
+      <p class="lab-caution">For education only. These calculations are not a validated manufacturing recipe.</p>
+      <div class="lab-console">
+        <div class="lab-visual">
+          <div class="rig-bar"><span id="rig-scale">Oil blend · One batch</span>
+            <button id="lab-motion" type="button" hidden>Pause motion</button></div>
+          <div id="mix" role="img" aria-label="Four oil feeds and a separate lye solution feed connect to a stirred mixer. Schematic levels show oil shares and relative material scale."></div>
+          <p class="rig-key">Feed levels show oil shares. Mixer level uses a log scale for starting mass. Equipment and flows are illustrative.</p>
+          <dl class="lab-totals">
+            <div><dt>Oils</dt><dd id="run-oil">500.00 g</dd></div>
+            <div><dt>NaOH</dt><dd id="run-naoh">69.19 g</dd></div>
+            <div><dt>Water</dt><dd id="run-water">140.47 g</dd></div>
+          </dl>
+          <p class="start-total">Starting mass <strong id="run-start">709.65 g</strong></p>
+          <p class="lab-hint">Run totals before curing, excluding fragrance and other additives. Finished yield and bar count are unknown.</p>
         </div>
-        <div class="controls">
-          <h3>How does dye spread?</h3>
-          <p id="instructions">Tap the tank to add dye, or use the arrow keys and Space. Try turning stirring down to zero to see diffusion alone.</p>
-          <label for="stir">Stirring <output for="stir" id="speed">45%</output></label><input id="stir" type="range" value="45">
-          <label for="diffuse">Diffusion <output for="diffuse" id="rate">25%</output></label><input id="diffuse" type="range" value="25">
-          <div class="actions">
-            <button id="dye">Add dye</button><button id="pause">Pause</button><button id="reset">Reset</button>
+        <div class="lab-inputs" hidden>
+          <div class="lab-row"><h3>Oil blend</h3><button type="button" id="lab-reset">Reset to original ↺</button></div>
+          <p id="oil-guide" class="lab-hint">Move one slider. The others share the balance in proportion to their current mix, or equally if all three are zero.</p>
+          <div id="oil-sliders"></div>
+          <div class="lab-row blend-sum"><span>Oil total</span><span>100%</span></div>
+          <div class="lab-row">
+            <div><label for="batch-basis">Mass per batch</label>
+              <select id="batch-basis"><option value="oil">Oils only</option><option value="total">Total input</option></select></div>
+            <div class="unit-pair"><input type="number" inputmode="decimal" id="batch-mass" aria-label="Oil mass per batch" min="1" max="100000" step="any" value="500" aria-describedby="lab-error">
+              <select id="mass-unit" aria-label="Mass unit"><option value="1">g</option><option value="1000">kg</option></select></div>
           </div>
-          <p class="lab-note">Illustrative 2D model · Amber shows relative dye intensity. Lines trace the imposed flow. The sliders set relative strengths. The impeller is symbolic. No measured data or CFD predictions.</p>
+          <p class="lab-hint" id="basis-note">Total input includes oils, NaOH and water only.</p>
+          <div class="lab-row">
+            <label for="superfat">Superfat <small>NaOH discount</small></label>
+            <input type="range" id="superfat" min="0" max="20" step="0.1" value="5"><span id="sf-value">5%</span>
+          </div>
+          <div class="lab-row">
+            <label for="run-count">Production quantity <small>Identical batches</small></label>
+            <input type="number" inputmode="numeric" id="run-count" value="1" min="1" max="10000" step="1" aria-describedby="lab-error">
+          </div>
+          <div class="run-presets" role="group" aria-label="Set number of batches">
+            <button type="button" data-count="1">1 batch</button>
+            <button type="button" data-count="10">10 batches</button>
+            <button type="button" data-count="1000">1,000 batches</button>
+          </div>
+          <p id="lab-error" role="alert"></p>
+          <p class="lab-hint" id="run-quick" aria-hidden="true"></p>
+          <span id="lab-live" class="sr-only" role="status"></span>
         </div>
       </div>
+      <div id="lab-breakdown" hidden>
+        <div>
+          <h3>Material requirements</h3>
+          <table id="material-list">
+            <thead><tr><th scope="col">Material</th><th scope="col">Per batch</th><th id="run-label" scope="col">Full run</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="lab-hint">Only material amounts scale here. Mixing time, heat transfer, reaction rates and equipment performance need separate engineering checks.</p>
+        </div>
+        <div>
+          <h3>Fatty-acid profile</h3>
+          <p class="lab-hint">Modelled from the worksheet, not measured. Select a row to see what each oil contributes.</p>
+          <div id="fat-bars" role="group" aria-label="Estimated fatty-acid percentages"></div>
+          <div id="fat-detail" aria-live="polite"></div>
+        </div>
+      </div>
+      <details class="lab-source">
+        <summary>How the worksheet works</summary>
+        <p>For each oil I multiply its mass by the NaOH saponification factor, in grams of NaOH per gram of oil. The workbook uses coconut 0.183, castor 0.128, flax 0.135 and rice bran 0.133. It lists potassium hydroxide separately.</p>
+        <p>Superfat reduces the calculated NaOH requirement by the selected percentage. It doesn’t measure residual oil. For a solution containing 33% NaOH by mass, water equals discounted NaOH × 67 ÷ 33. This model applies no separate purity correction.</p>
+        <p>Each profile row is an oil-weighted average. The eight listed acids cover 89% of coconut, 98% of castor, 99% of flax and 100% of rice bran in the dataset. The unmodelled balance stays separate.</p>
+        <p>Reset restores the full worksheet fractions. The sliders show three decimal places, with any rounding difference allocated to the largest fractional remainders. Totals use unrounded amounts. The proposal’s approximate fragrance additions are outside the calculator.</p>
+      </details>
+      <details class="lab-source">
+        <summary>Why cost and yield are unavailable</summary>
+        <p>Our separate cost sheet listed CAD 8.55 in ingredients for a historical batch, excluding packaging. That static estimate includes six fragrance drops. Our proposal lists eight. The cost sheet’s CAD 0.65 per bar assumes 569.48 g dry mass and 43 g per bar. These are unverified assumptions, independent of the controls above.</p>
+        <p>The original calculator also mismatched two prices and applied volume prices to masses. A live estimate needs comparable prices by mass or matching densities, verified additive quantities and a measured yield for cost per bar.</p>
+      </details>
+      <p id="lab-fallback">The original model uses 500 g of oils, a 5% NaOH discount and 33% solution concentration. Enable JavaScript for interactive calculations.</p>
+      <div class="lab-links"><a href="#soap">See the soap project ↗</a><a href="#calculator">Explore the Excel case ↗</a><a href="#playground">Back to Playground ↑</a></div>
     </div>
   </section>
 </main>

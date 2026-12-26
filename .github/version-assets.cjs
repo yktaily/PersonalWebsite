@@ -19,11 +19,17 @@ function snapshot(file, bytes) {
   return {url, integrity:'sha256-'+hash.toString('base64')};
 }
 
+const engine='assets/vendor/three.r160.3e690ac7d180b0aa.js';
+if (digest(fs.readFileSync(engine)).toString('hex')!=='3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6'){
+  throw new Error('Changed Three.js module');
+}
 const original = fs.readFileSync('index.html','utf8');
-const tags = ['styles.css','script.js','stream.js','flow.js','scenery.js','mix.js'].map(file=>{
-  let bytes = fs.readFileSync(file);
+const tags = ['styles.css','soap-lab.css','soap-studio.css','script.js','stream.js','flow.js','scenery.js','soap-lab.js','soap-studio.js'].map(file=>{
+  // Older documents still request the unversioned root URLs.
+  const source = ['styles.css','script.js','scenery.js'].includes(file) ? 'src/'+file : file;
+  let bytes = fs.readFileSync(source);
   const css = file.endsWith('.css');
-  if (css) {
+  if (file==='styles.css') {
     // A CSS URL is relative to the snapshot, not to index.html.
     const ester = snapshot('ester.svg',fs.readFileSync('assets/ester.svg'));
     bytes = Buffer.from(bytes.toString().replace('url(assets/ester.svg)','url('+path.basename(ester.url)+')'));
@@ -47,4 +53,4 @@ for(const name of fs.readdirSync(dir)){
     throw new Error('Invalid snapshot '+name);
   }
 }
-console.log('Checked CSS, five scripts, ester fallback and retained snapshots.');
+console.log('Checked three stylesheets, six scripts, Three.js, ester fallback and retained snapshots.');
